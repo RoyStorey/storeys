@@ -25,7 +25,7 @@ Much of our audience uses older machines, so the site is intentionally light:
 
 - **No JavaScript needed to read anything.** Every page is plain HTML/CSS; the few small scripts (menu, "open now", gallery viewer) are optional extras written in old-browser-friendly JavaScript.
 - **Images:** WebP for modern browsers with automatic **JPEG fallback** for older Safari/Windows; lazy-loaded; sized to the screen.
-- **One web font** (headings only, ~36 KB); body text uses the computer's built-in font.
+- **One web font family** (Playfair Display, headings only, ~60 KB); body text uses the computer's built-in font.
 - **No heavy effects:** no blur filters, no scroll animations, no looping animations.
 - **Google Maps only loads when clicked** (saves 1–2 MB of scripts).
 - **Build targets older browsers** (Safari 12+, Chrome 64+, Edge 79+, Firefox 67+) via Lightning CSS.

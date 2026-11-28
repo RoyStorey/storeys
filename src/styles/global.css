@@ -1,5 +1,6 @@
 /* One web font only (headings). Body text uses the computer's built-in font: zero download. */
-@import '@fontsource-variable/fraunces/wght.css';
+@import '@fontsource-variable/playfair-display/wght.css';
+@import '@fontsource/playfair-display/500-italic.css';
 
 /* ---------- Tokens (from the original Storey palette) ---------- */
 :root {
@@ -18,7 +19,8 @@
   --line: rgba(51, 51, 51, 0.12);
   --line-dark: rgba(255, 255, 255, 0.12);
 
-  --font-display: 'Fraunces Variable', 'Times New Roman', serif;
+  --font-display: 'Playfair Display Variable', Georgia, 'Times New Roman', serif;
+  --font-display-italic: 'Playfair Display', Georgia, 'Times New Roman', serif;
   --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 
   --radius: 18px;
@@ -49,6 +51,7 @@ body {
   color: var(--char);
   background: var(--paper);
   -webkit-font-smoothing: antialiased;
+  font-variant-numeric: lining-nums;
   text-rendering: optimizeLegibility;
   overflow-x: hidden;
 }
@@ -76,10 +79,9 @@ h4 {
   font-family: var(--font-display);
   font-weight: 500;
   line-height: 1.08;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
   margin: 0 0 0.5em;
   color: var(--ink);
-  font-variation-settings: 'opsz' 96, 'SOFT' 50;
 }
 h1 {
   font-size: clamp(2.6rem, 6.2vw, 5rem);
@@ -182,7 +184,8 @@ p {
 .accent {
   font-style: italic;
   color: var(--red);
-  font-variation-settings: 'opsz' 96, 'SOFT' 100, 'WONK' 1;
+  font-family: var(--font-display-italic);
+  font-weight: 500;
 }
 .section--dark .accent,
 .on-dark .accent {
