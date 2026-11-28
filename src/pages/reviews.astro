@@ -1,0 +1,148 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import ReviewCard from '../components/ReviewCard.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { reviews, site } from '../data/site';
+import heroImg from '../assets/photos/modern-insert.jpg';
+
+const featured = reviews.find((r) => r.featured)!;
+const rest = reviews.filter((r) => !r.featured);
+---
+
+<Base
+  title="Reviews"
+  description="Read what Jackson-area homeowners say about Storey Fireplace & Chimney — 5-star Google reviews for installations, chimney work and service."
+>
+  <PageHero
+    crumb="Reviews"
+    eyebrow="Testimonials"
+    title={'What our clients <span class="accent">are saying.</span>'}
+    image={heroImg}
+  >
+    <div class="score">
+      <span class="score__num">5.0</span>
+      <div>
+        <span class="stars">{Array.from({ length: 5 }).map(() => <Icon name="star" />)}</span>
+        <small>Five-star reviews from homeowners on Google</small>
+      </div>
+      <a class="btn" href={site.reviewUrl} target="_blank" rel="noopener"><Icon name="google" />Leave a review</a>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="container">
+      <figure class="feature reveal">
+        <Icon name="quote" size={56} class="feature__mark" />
+        <blockquote>
+          <p>{featured.text}</p>
+        </blockquote>
+        <figcaption>
+          <span class="stars">{Array.from({ length: 5 }).map(() => <Icon name="star" />)}</span>
+          <strong>{featured.name}</strong>
+          <span>River rock gas fireplace · Google review</span>
+        </figcaption>
+      </figure>
+
+      <div class="wall">
+        {rest.map((r, i) => <ReviewCard name={r.name} text={r.text} class="reveal" style={`--d:${(i % 3) * 0.08}s`} />)}
+      </div>
+
+      <div class="leave reveal">
+        <div>
+          <h2>Worked with us?</h2>
+          <p>We’d love to hear about it. Reviews help neighbors find a fireplace company they can trust.</p>
+        </div>
+        <a class="btn btn--lg" href={site.reviewUrl} target="_blank" rel="noopener"
+          >Leave a Google review <Icon name="arrowUpRight" /></a
+        >
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+  .score {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+    margin-top: 2rem;
+  }
+  .score__num {
+    font-family: var(--font-display);
+    font-size: 4rem;
+    line-height: 1;
+    color: #fff;
+  }
+  .score small {
+    display: block;
+    color: rgba(255, 255, 255, 0.65);
+  }
+  .feature {
+    position: relative;
+    margin: 0 0 clamp(2.5rem, 5vw, 4rem);
+    padding: clamp(2rem, 6vw, 5rem);
+    border-radius: calc(var(--radius) * 1.5);
+    background:
+      radial-gradient(ellipse 60% 80% at 100% 0%, rgba(198, 58, 57, 0.4), transparent 60%),
+      linear-gradient(150deg, var(--maroon), var(--ink) 80%);
+    color: #fff;
+    overflow: hidden;
+  }
+  .feature :global(.feature__mark) {
+    color: var(--red);
+    margin-bottom: 1.5rem;
+  }
+  .feature blockquote {
+    margin: 0 0 2.5rem;
+    max-width: 62rem;
+  }
+  .feature blockquote p {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+    line-height: 1.45;
+    font-style: italic;
+  }
+  .feature figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+  }
+  .feature figcaption span:last-child {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.9rem;
+  }
+  .wall {
+    columns: 3 300px;
+    column-gap: 1.25rem;
+  }
+  .wall :global(.review) {
+    break-inside: avoid;
+    margin-bottom: 1.25rem;
+  }
+  .leave {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-top: clamp(2rem, 4vw, 3rem);
+    padding: 2rem clamp(1.5rem, 4vw, 3rem);
+    border-radius: var(--radius);
+    background: var(--mist-2);
+  }
+  .leave h2 {
+    font-size: clamp(1.6rem, 3vw, 2.25rem);
+    margin-bottom: 0.25rem;
+  }
+  .leave p {
+    margin: 0;
+    color: var(--muted);
+  }
+</style>

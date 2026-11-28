@@ -1,0 +1,424 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import BrandMarquee from '../components/BrandMarquee.astro';
+import { site, hours, fmtHour } from '../data/site';
+import heroImg from '../assets/showroom/showroom-1.jpg';
+
+const ordered = [...hours];
+---
+
+<Base
+  title="Contact Us"
+  description="Call (517) 782-4033, email, or visit the Storey Fireplace & Chimney showroom at 3904 Francis St, Jackson, MI 49203."
+>
+  <PageHero
+    crumb="Contact"
+    eyebrow="Reach out to us"
+    title={'Let’s get your <span class="accent">fire going.</span>'}
+    lead="Questions about a new fireplace, a repair, or your next chimney sweep? Call, email, or stop by the showroom — we’re looking forward to hearing from you."
+    image={heroImg}
+  />
+
+  <section class="section contact">
+    <div class="container contact__grid">
+      <div class="contact__info">
+        <a class="info reveal" href={site.phoneHref}>
+          <span class="info__icon"><Icon name="phone" /></span>
+          <span>
+            <small>Call us</small>
+            <strong>{site.phone}</strong>
+          </span>
+          <Icon name="arrowUpRight" class="info__go" />
+        </a>
+        <a class="info reveal" style="--d:.06s" href={`mailto:${site.email}`}>
+          <span class="info__icon"><Icon name="mail" /></span>
+          <span>
+            <small>Email</small>
+            <strong>{site.email}</strong>
+          </span>
+          <Icon name="arrowUpRight" class="info__go" />
+        </a>
+        <a class="info reveal" style="--d:.12s" href={site.mapsUrl} target="_blank" rel="noopener">
+          <span class="info__icon"><Icon name="pin" /></span>
+          <span>
+            <small>Showroom</small>
+            <strong>{site.address.street}, {site.address.city}, {site.address.state} {site.address.zip}</strong>
+          </span>
+          <Icon name="arrowUpRight" class="info__go" />
+        </a>
+
+        <div class="hours reveal" style="--d:.18s">
+          <h2><Icon name="clock" /> Hours</h2>
+          <ul data-hours>
+            {
+              ordered.map((h) => (
+                <li data-day={h.day}>
+                  <span>{h.label}</span>
+                  <span>{h.open == null ? 'Closed' : `${fmtHour(h.open)} – ${fmtHour(h.close!)}`}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div class="socials reveal" style="--d:.24s">
+          <a href={site.facebook} target="_blank" rel="noopener"><Icon name="facebook" size={18} />Facebook</a>
+          <a href={site.reviewUrl} target="_blank" rel="noopener"><Icon name="google" size={18} />Google</a>
+          <a href={site.firebuilder} target="_blank" rel="noopener"><Icon name="flame" size={18} />Firebuilder App</a>
+        </div>
+      </div>
+
+      <form class="form reveal" data-contact novalidate>
+        <h2>Send us a message</h2>
+        <p class="form__sub">Tell us a little about your project and we’ll get back to you.</p>
+
+        <div class="form__row">
+          <label>
+            <span>Name</span>
+            <input name="name" type="text" autocomplete="name" required />
+          </label>
+          <label>
+            <span>Phone number</span>
+            <input name="phone" type="tel" autocomplete="tel" />
+          </label>
+        </div>
+        <label>
+          <span>Email</span>
+          <input name="email" type="email" autocomplete="email" required />
+        </label>
+        <fieldset>
+          <legend>I’m interested in</legend>
+          <div class="chips">
+            {
+              ['New installation', 'Service / repair', 'Chimney sweep', 'Chimney repair', 'Something else'].map((t, i) => (
+                <label class="chip">
+                  <input type="radio" name="topic" value={t} checked={i === 0} />
+                  <span>{t}</span>
+                </label>
+              ))
+            }
+          </div>
+        </fieldset>
+        <label>
+          <span>Message</span>
+          <textarea name="message" rows="5" required></textarea>
+        </label>
+        <p class="form__err" data-err hidden>Please add your name, a valid email, and a message.</p>
+        <button class="btn btn--lg" type="submit">Send message <Icon name="arrow" /></button>
+        <p class="form__note">
+          Sending opens your email app with your message ready to go. Prefer to talk? Call <a href={site.phoneHref}
+            >{site.phone}</a
+          >.
+        </p>
+      </form>
+    </div>
+  </section>
+
+  <section class="map">
+    <iframe
+      title="Map to Storey Fireplace & Chimney"
+      src={site.mapsEmbed}
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </section>
+
+  <BrandMarquee />
+</Base>
+
+<style>
+  .contact__grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: start;
+  }
+  .contact__info {
+    display: grid;
+    gap: 0.85rem;
+  }
+  .info {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.25rem 1.4rem;
+    border-radius: var(--radius);
+    background: var(--mist-2);
+    text-decoration: none;
+    transition:
+      background-color 0.3s,
+      transform 0.3s var(--ease);
+  }
+  .info:hover {
+    background: var(--mist);
+    transform: translateX(4px);
+  }
+  .info__icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: var(--red);
+    color: #fff;
+  }
+  .info small {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .info strong {
+    color: var(--ink);
+    font-weight: 600;
+    word-break: break-word;
+  }
+  .info :global(.info__go) {
+    margin-left: auto;
+    flex: none;
+    color: var(--muted);
+  }
+  .hours {
+    margin-top: 0.5rem;
+    padding: 1.5rem 1.5rem 1rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+  }
+  .hours h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.4rem;
+    margin-bottom: 0.75rem;
+  }
+  .hours h2 :global(svg) {
+    color: var(--red);
+  }
+  .hours ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .hours li {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.6rem 0.75rem;
+    margin-inline: -0.75rem;
+    border-radius: 10px;
+    font-size: 0.95rem;
+  }
+  .hours li + li {
+    border-top: 1px dashed var(--line);
+  }
+  .hours li span:last-child {
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .hours li:global(.is-today) {
+    background: rgba(198, 58, 57, 0.08);
+    border-color: transparent;
+    color: var(--red);
+    font-weight: 600;
+  }
+  .hours li:global(.is-today) + li {
+    border-color: transparent;
+  }
+  .socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .socials a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.6rem 1rem;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition:
+      border-color 0.25s,
+      color 0.25s;
+  }
+  .socials a:hover {
+    border-color: var(--red);
+    color: var(--red);
+  }
+
+  .form {
+    display: grid;
+    gap: 1.1rem;
+    padding: clamp(1.5rem, 4vw, 3rem);
+    border-radius: calc(var(--radius) * 1.3);
+    background: #fff;
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--line);
+  }
+  .form h2 {
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+    margin-bottom: 0;
+  }
+  .form__sub {
+    margin: -0.5rem 0 0.5rem;
+    color: var(--muted);
+  }
+  .form__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.1rem;
+  }
+  .form label > span,
+  .form legend {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .form input:not([type='radio']),
+  .form textarea {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border-radius: 12px;
+    border: 1px solid rgba(27, 19, 18, 0.16);
+    background: var(--mist-2);
+    transition:
+      border-color 0.2s,
+      background-color 0.2s,
+      box-shadow 0.2s;
+  }
+  .form textarea {
+    resize: vertical;
+    min-height: 140px;
+  }
+  .form input:focus,
+  .form textarea:focus {
+    outline: none;
+    border-color: var(--red);
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(198, 58, 57, 0.12);
+  }
+  .form :global(.invalid) {
+    border-color: var(--red) !important;
+  }
+  fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .chip input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .chip span {
+    display: inline-block;
+    padding: 0.55rem 0.95rem;
+    border-radius: 999px;
+    border: 1px solid rgba(27, 19, 18, 0.16);
+    font-size: 0.88rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+      background-color 0.2s,
+      color 0.2s,
+      border-color 0.2s;
+  }
+  .chip input:checked + span {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff;
+  }
+  .chip input:focus-visible + span {
+    outline: 2px solid var(--red);
+    outline-offset: 2px;
+  }
+  .form .btn {
+    justify-self: start;
+  }
+  .form__err {
+    margin: 0;
+    color: var(--red);
+    font-weight: 500;
+    font-size: 0.9rem;
+  }
+  .form__note {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .form__note a {
+    color: var(--red);
+    font-weight: 600;
+  }
+
+  .map {
+    height: clamp(320px, 45vw, 480px);
+    background: var(--mist);
+  }
+  .map iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    filter: grayscale(0.4) contrast(1.05);
+  }
+
+  @media (max-width: 900px) {
+    .contact__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 520px) {
+    .form__row {
+      grid-template-columns: 1fr;
+    }
+    .form .btn {
+      justify-self: stretch;
+    }
+  }
+</style>
+
+<script>
+  import { site } from '../data/site';
+
+  // Highlight today's hours (shop time)
+  const wd = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Detroit', weekday: 'short' }).format(new Date());
+  const day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(wd);
+  document.querySelector(`[data-hours] li[data-day="${day}"]`)?.classList.add('is-today');
+
+  // No server: compose the message in the visitor's email app
+  const form = document.querySelector<HTMLFormElement>('[data-contact]')!;
+  const err = form.querySelector<HTMLElement>('[data-err]')!;
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const fd = new FormData(form);
+    const get = (k: string) => String(fd.get(k) ?? '').trim();
+    const checks: [string, boolean][] = [
+      ['name', !!get('name')],
+      ['email', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(get('email'))],
+      ['message', !!get('message')],
+    ];
+    let ok = true;
+    for (const [k, valid] of checks) {
+      form.elements.namedItem(k) instanceof HTMLElement &&
+        (form.elements.namedItem(k) as HTMLElement).classList.toggle('invalid', !valid);
+      ok &&= valid;
+    }
+    err.hidden = ok;
+    if (!ok) return;
+    const subject = `${get('topic')} — ${get('name')}`;
+    const body = `${get('message')}\n\nName: ${get('name')}\nEmail: ${get('email')}\nPhone: ${get('phone') || '—'}\nInterested in: ${get('topic')}`;
+    window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  });
+</script>
