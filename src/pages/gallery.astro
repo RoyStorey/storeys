@@ -1,0 +1,374 @@
+---
+import { Image, getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { photos, categories } from '../data/gallery';
+import heroImg from '../assets/photos/lake-house-linear.jpg';
+
+// Interleave categories so "All" opens with variety, not 15 fireplaces in a row
+const order = ['fireplaces', 'stoves', 'fireplaces', 'chimneys', 'fireplaces', 'stoves', 'showroom'];
+const buckets = Object.fromEntries(categories.slice(1).map((c) => [c.id, photos.filter((p) => p.cat === c.id)]));
+const mixed: typeof photos = [];
+while (mixed.length < photos.length) {
+  for (const c of order) {
+    const next = buckets[c].shift();
+    if (next) mixed.push(next);
+  }
+}
+
+const items = await Promise.all(
+  mixed.map(async (p) => {
+    const full = await getImage({ src: p.src, width: Math.min(1800, p.src.width), format: 'webp' });
+    return { ...p, full: full.src };
+  }),
+);
+const counts = Object.fromEntries(
+  categories.map((c) => [c.id, c.id === 'all' ? photos.length : photos.filter((p) => p.cat === c.id).length]),
+);
+---
+
+<Base
+  title="Gallery"
+  description="Browse fireplaces, stoves, inserts and chimney work by Storey Fireplace & Chimney in Jackson, MI."
+>
+  <PageHero
+    crumb="Gallery"
+    eyebrow="Our work"
+    title={'Some of our <span class="accent">favorite projects.</span>'}
+    lead="At Storey Fireplace & Chimney, we offer high-quality products you can afford, and give your home the highest level of care. Effective results are what you can expect when you choose our team."
+    image={heroImg}
+  />
+
+  <section class="section gal">
+    <div class="container">
+      <div class="filters reveal" role="tablist" aria-label="Filter photos">
+        {
+          categories.map((c, i) => (
+            <button type="button" role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-filter={c.id}>
+              {c.label}
+              <span>{counts[c.id]}</span>
+            </button>
+          ))
+        }
+      </div>
+
+      <ul class="masonry" data-masonry>
+        {
+          items.map((p, i) => (
+            <li data-cat={p.cat}>
+              <button type="button" class="tile" data-full={p.full} data-alt={p.alt} data-index={i}>
+                <Image src={p.src} alt={p.alt} widths={[360, 600, 900]} sizes="(max-width: 600px) 46vw, (max-width: 1000px) 31vw, 290px" />
+                <span class="tile__zoom" aria-hidden="true">
+                  <Icon name="expand" size={18} />
+                </span>
+                <span class="sr-only">Open larger photo</span>
+              </button>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <dialog class="lb" data-lightbox aria-label="Photo viewer">
+    <figure>
+      <img data-lb-img alt="" />
+      <figcaption data-lb-cap></figcaption>
+    </figure>
+    <button class="lb__btn lb__close" type="button" data-lb-close aria-label="Close"><Icon name="close" /></button>
+    <button class="lb__btn lb__prev" type="button" data-lb-prev aria-label="Previous photo"><Icon name="chevronLeft" /></button>
+    <button class="lb__btn lb__next" type="button" data-lb-next aria-label="Next photo"><Icon name="chevronRight" /></button>
+    <span class="lb__count" data-lb-count></span>
+  </dialog>
+
+  <CtaBand title="Like what you see? <br/>Let’s build yours." />
+</Base>
+
+<style>
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+  }
+  .filters button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.7rem 1.15rem;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: #fff;
+    font-weight: 500;
+    font-size: 0.92rem;
+    cursor: pointer;
+    transition:
+      background-color 0.25s,
+      color 0.25s,
+      border-color 0.25s;
+  }
+  .filters button span {
+    min-width: 1.6rem;
+    padding: 0.1rem 0.4rem;
+    border-radius: 999px;
+    background: var(--mist);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-align: center;
+  }
+  .filters button:hover {
+    border-color: var(--ink);
+  }
+  .filters button[aria-selected='true'] {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff;
+  }
+  .filters button[aria-selected='true'] span {
+    background: var(--red);
+  }
+
+  .masonry {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    columns: 4 260px;
+    column-gap: 1rem;
+  }
+  .masonry li {
+    break-inside: avoid;
+    margin-bottom: 1rem;
+    animation: tile-in 0.6s var(--ease) both;
+  }
+  .masonry li[hidden] {
+    display: none;
+  }
+  @keyframes tile-in {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+  }
+  .tile {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: 14px;
+    overflow: hidden;
+    cursor: zoom-in;
+    background: var(--mist);
+  }
+  .tile :global(img) {
+    width: 100%;
+    height: auto;
+    transition:
+      transform 0.8s var(--ease),
+      filter 0.5s;
+  }
+  .tile::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 50%, rgba(27, 19, 18, 0.55));
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .tile:hover :global(img) {
+    transform: scale(1.04);
+  }
+  .tile:hover::after,
+  .tile:focus-visible::after {
+    opacity: 1;
+  }
+  .tile__zoom {
+    position: absolute;
+    right: 0.8rem;
+    bottom: 0.8rem;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--ink);
+    opacity: 0;
+    transform: translateY(6px);
+    transition:
+      opacity 0.35s,
+      transform 0.35s var(--ease);
+  }
+  .tile:hover .tile__zoom,
+  .tile:focus-visible .tile__zoom {
+    opacity: 1;
+    transform: none;
+  }
+  @media (max-width: 600px) {
+    .masonry {
+      columns: 2;
+      column-gap: 0.6rem;
+    }
+    .masonry li {
+      margin-bottom: 0.6rem;
+    }
+  }
+
+  /* Lightbox */
+  .lb {
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: rgba(18, 12, 11, 0.96);
+    color: #fff;
+  }
+  .lb[open] {
+    display: grid;
+    place-items: center;
+    animation: lb-in 0.3s var(--ease);
+  }
+  .lb::backdrop {
+    background: transparent;
+  }
+  @keyframes lb-in {
+    from {
+      opacity: 0;
+    }
+  }
+  .lb figure {
+    margin: 0;
+    display: grid;
+    justify-items: center;
+    gap: 1rem;
+    padding: 4.5rem 1rem 3.5rem;
+  }
+  .lb img {
+    max-width: min(92vw, 1400px);
+    max-height: calc(100dvh - 10rem);
+    width: auto;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+  }
+  .lb figcaption {
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.75);
+    text-align: center;
+  }
+  .lb__btn {
+    position: fixed;
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.06);
+    color: #fff;
+    cursor: pointer;
+    transition: background-color 0.25s;
+  }
+  .lb__btn:hover {
+    background: var(--red);
+    border-color: var(--red);
+  }
+  .lb__close {
+    top: 1.25rem;
+    right: 1.25rem;
+  }
+  .lb__prev,
+  .lb__next {
+    top: 50%;
+    margin-top: -26px;
+  }
+  .lb__prev {
+    left: 1.25rem;
+  }
+  .lb__next {
+    right: 1.25rem;
+  }
+  .lb__count {
+    position: fixed;
+    top: 1.9rem;
+    left: 1.5rem;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    color: rgba(255, 255, 255, 0.6);
+  }
+  @media (max-width: 700px) {
+    .lb__prev,
+    .lb__next {
+      top: auto;
+      bottom: 1rem;
+      margin: 0;
+    }
+  }
+</style>
+
+<script>
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+  const items = [...document.querySelectorAll<HTMLLIElement>('[data-masonry] li')];
+
+  tabs.forEach((tab) =>
+    tab.addEventListener('click', () => {
+      const f = tab.dataset.filter;
+      tabs.forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
+      items.forEach((li) => {
+        li.hidden = f !== 'all' && li.dataset.cat !== f;
+        li.style.animation = 'none';
+        void li.offsetWidth;
+        li.style.animation = '';
+      });
+    }),
+  );
+
+  const dlg = document.querySelector<HTMLDialogElement>('[data-lightbox]')!;
+  const img = dlg.querySelector<HTMLImageElement>('[data-lb-img]')!;
+  const cap = dlg.querySelector<HTMLElement>('[data-lb-cap]')!;
+  const count = dlg.querySelector<HTMLElement>('[data-lb-count]')!;
+  let list: HTMLButtonElement[] = [];
+  let idx = 0;
+
+  const show = (i: number) => {
+    idx = (i + list.length) % list.length;
+    const b = list[idx];
+    img.src = b.dataset.full!;
+    img.alt = b.dataset.alt!;
+    cap.textContent = b.dataset.alt!;
+    count.textContent = `${idx + 1} / ${list.length}`;
+  };
+
+  document.querySelectorAll<HTMLButtonElement>('.tile').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      list = items.filter((li) => !li.hidden).map((li) => li.querySelector<HTMLButtonElement>('.tile')!);
+      show(list.indexOf(btn));
+      dlg.showModal();
+      document.body.style.overflow = 'hidden';
+    }),
+  );
+  dlg.addEventListener('close', () => (document.body.style.overflow = ''));
+  dlg.querySelector('[data-lb-close]')!.addEventListener('click', () => dlg.close());
+  dlg.querySelector('[data-lb-prev]')!.addEventListener('click', () => show(idx - 1));
+  dlg.querySelector('[data-lb-next]')!.addEventListener('click', () => show(idx + 1));
+  dlg.addEventListener('click', (e) => e.target === dlg && dlg.close());
+  dlg.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') show(idx - 1);
+    if (e.key === 'ArrowRight') show(idx + 1);
+  });
+  let x0: number | null = null;
+  dlg.addEventListener('touchstart', (e) => (x0 = e.touches[0].clientX), { passive: true });
+  dlg.addEventListener('touchend', (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 50) show(idx + (dx < 0 ? 1 : -1));
+    x0 = null;
+  });
+</script>
