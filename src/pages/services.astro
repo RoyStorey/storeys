@@ -1,0 +1,366 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import BrandMarquee from '../components/BrandMarquee.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { services } from '../data/services';
+import { brands, site } from '../data/site';
+import heroImg from '../assets/photos/concrete-mantel.jpg';
+
+const steps = [
+  { icon: 'phone', title: 'Reach out', text: 'Call, stop by the showroom or send a message. Tell us what you have and what you want.' },
+  { icon: 'home', title: 'Visit & plan', text: 'We look at your space and help you choose the right unit, fuel and finish for your home.' },
+  { icon: 'tools', title: 'Install or repair', text: 'Licensed, insured techs do the work — floors protected, site cleaned when we leave.' },
+  { icon: 'flame', title: 'Enjoy the fire', text: 'We walk you through your new unit and keep it running safely for years to come.' },
+] as const;
+---
+
+<Base
+  title="Fireplace Installation, Chimney Sweeps & Repairs"
+  description="Fireplace installation, service & maintenance, chimney sweeps, inspections, repairs and rebuilds in Jackson, MI. Licensed and insured since 1954."
+>
+  <PageHero
+    crumb="Services"
+    eyebrow="Our services"
+    title={'Whatever your fireplace needs, <span class="accent">we’re here.</span>'}
+    lead="Regardless of what your fireplace needs may be, Storey Fireplace & Chimney is here to assist you. Our top-of-the-line equipment will take your living space to the next level — and we also offer chimney repairs, sweeps, inspections and rebuilds."
+    image={heroImg}
+  >
+    <ul class="jump">
+      {
+        services.map((s) => (
+          <li>
+            <a href={`#${s.slug}`}>
+              <Icon name={s.icon} size={18} />
+              {s.title}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </PageHero>
+
+  <section class="section">
+    <div class="container svc-list">
+      {
+        services.map((s, i) => (
+          <article class:list={['svc-row', { 'svc-row--flip': i % 2 === 1 }]} id={s.slug}>
+            <div class="svc-row__media reveal">
+              <Image src={s.image} alt={s.alt} widths={[500, 900, 1200]} sizes="(max-width: 900px) 92vw, 560px" />
+              <span class="svc-row__num">0{i + 1}</span>
+            </div>
+            <div class="svc-row__body reveal" style="--d:.1s">
+              <span class="svc-row__icon">
+                <Icon name={s.icon} />
+              </span>
+              <h2>{s.title}</h2>
+              <p class="lead">{s.body}</p>
+              <ul class="checks">
+                {s.points.map((p) => (
+                  <li>
+                    <Icon name="check" size={18} />
+                    {p}
+                  </li>
+                ))}
+              </ul>
+              <a class="btn" href="/contact/">
+                Schedule {s.slug === 'installations' ? 'a consultation' : 'service'} <Icon name="arrow" />
+              </a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section section--dark process">
+    <div class="container">
+      <div class="section-head section-head--center reveal">
+        <span class="eyebrow">How it works</span>
+        <h2>Simple, honest, <span class="accent">done right.</span></h2>
+      </div>
+      <ol class="steps">
+        {
+          steps.map((s, i) => (
+            <li class="reveal" style={`--d:${i * 0.08}s`}>
+              <span class="steps__n">{String(i + 1).padStart(2, '0')}</span>
+              <span class="steps__icon">
+                <Icon name={s.icon} />
+              </span>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <div class="tip reveal">
+        <Icon name="calendar" size={28} />
+        <p>
+          <strong>Pro tip:</strong> to be sure your unit is ready for the cold Michigan winter, schedule maintenance in the
+          late summer or early fall — before the rush.
+        </p>
+        <a class="btn btn--white" href={site.phoneHref}>Book now</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--mist">
+    <div class="container brands-sec">
+      <div class="reveal">
+        <span class="eyebrow">Brands we install</span>
+        <h2>The fireplace that <span class="accent">completes your home.</span></h2>
+        <p class="lead">
+          We carry and install trusted names in hearth — and have a complete showroom full of units and accessories for
+          all of your fireplace needs.
+        </p>
+        <a class="link-arrow" href={site.firebuilder} target="_blank" rel="noopener"
+          >Design yours with the Firebuilder App <Icon name="arrowUpRight" /></a
+        >
+      </div>
+      <ul class="brand-list reveal" style="--d:.1s">
+        {brands.map((b) => <li>{b}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <BrandMarquee />
+
+  <CtaBand title="Need a sweep, a repair, <br/>or a whole new hearth?" />
+</Base>
+
+<style>
+  .jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    list-style: none;
+    margin: 2.5rem 0 0;
+    padding: 0;
+  }
+  .jump a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.65rem 1.1rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition:
+      background-color 0.25s,
+      border-color 0.25s;
+  }
+  .jump a:hover {
+    background: var(--red);
+    border-color: var(--red);
+  }
+
+  .svc-list {
+    display: grid;
+    gap: clamp(4rem, 9vw, 8rem);
+  }
+  .svc-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2rem, 6vw, 6rem);
+    align-items: center;
+    scroll-margin-top: 110px;
+  }
+  .svc-row--flip .svc-row__media {
+    order: 2;
+  }
+  .svc-row__media {
+    position: relative;
+  }
+  .svc-row__media :global(img) {
+    width: 100%;
+    aspect-ratio: 5 / 4;
+    object-fit: cover;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+  }
+  .svc-row__num {
+    position: absolute;
+    top: -0.45em;
+    left: -0.15em;
+    font-family: var(--font-display);
+    font-size: clamp(4rem, 9vw, 7rem);
+    line-height: 1;
+    color: var(--red);
+    text-shadow: 0 10px 30px rgba(198, 58, 57, 0.3);
+  }
+  .svc-row--flip .svc-row__num {
+    left: auto;
+    right: -0.1em;
+  }
+  .svc-row__icon {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    margin-bottom: 1.5rem;
+    border-radius: 16px;
+    background: var(--mist);
+    color: var(--red);
+  }
+  .checks {
+    list-style: none;
+    margin: 1.5rem 0 2rem;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem 1.5rem;
+  }
+  .checks li {
+    display: flex;
+    gap: 0.6rem;
+    align-items: flex-start;
+    font-weight: 500;
+    color: var(--ink);
+    font-size: 0.95rem;
+  }
+  .checks :global(svg) {
+    flex: none;
+    margin-top: 2px;
+    padding: 2px;
+    border-radius: 50%;
+    background: var(--red);
+    color: #fff;
+  }
+  @media (max-width: 900px) {
+    .svc-row {
+      grid-template-columns: 1fr;
+    }
+    .svc-row--flip .svc-row__media {
+      order: 0;
+    }
+  }
+  @media (max-width: 520px) {
+    .checks {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+  .steps li {
+    position: relative;
+    padding: 2rem 1.75rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--line-dark);
+    background: rgba(255, 255, 255, 0.03);
+    transition:
+      background-color 0.3s,
+      border-color 0.3s;
+  }
+  .steps li:hover {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(198, 58, 57, 0.6);
+  }
+  .steps__n {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.75rem;
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.3);
+  }
+  .steps__icon {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    margin-bottom: 1.5rem;
+    border-radius: 14px;
+    background: var(--red);
+    color: #fff;
+  }
+  .steps h3 {
+    font-size: 1.35rem;
+  }
+  .steps p {
+    margin: 0;
+    font-size: 0.95rem;
+  }
+  .tip {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin-top: 2.5rem;
+    padding: 1.5rem 1.75rem;
+    border-radius: var(--radius);
+    background: linear-gradient(135deg, var(--red), var(--oxblood));
+    color: #fff;
+  }
+  .tip p {
+    margin: 0;
+    flex: 1;
+  }
+  .tip :global(svg) {
+    flex: none;
+    color: var(--ember);
+  }
+  @media (max-width: 1000px) {
+    .steps {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 600px) {
+    .steps {
+      grid-template-columns: 1fr;
+    }
+    .tip {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
+  .brands-sec {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2rem, 6vw, 6rem);
+    align-items: center;
+  }
+  .brand-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+  .brand-list li {
+    padding: 1.1rem 1.25rem;
+    border-radius: 14px;
+    background: #fff;
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    color: var(--ink);
+    border: 1px solid var(--line);
+    transition:
+      transform 0.3s var(--ease),
+      border-color 0.3s;
+  }
+  .brand-list li:hover {
+    transform: translateX(4px);
+    border-color: var(--red);
+  }
+  @media (max-width: 900px) {
+    .brands-sec {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

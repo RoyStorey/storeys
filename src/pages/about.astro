@@ -1,0 +1,338 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site } from '../data/site';
+
+import heroImg from '../assets/photos/stone-living-room.jpg';
+import storyA from '../assets/photos/timberline-oak.jpg';
+import storyB from '../assets/gallery/01.jpg';
+import s1 from '../assets/showroom/showroom-2.jpg';
+import s2 from '../assets/showroom/showroom-4.jpg';
+import s3 from '../assets/showroom/showroom-6.jpg';
+import s4 from '../assets/showroom/showroom-3.jpg';
+
+const years = new Date().getFullYear() - site.founded;
+
+const gens = [
+  {
+    year: '1954',
+    name: 'Cary Storey',
+    role: 'Founder',
+    text: 'Founded Storey Stone Co. in the Vandercook Lake area of Jackson, laying the foundation for a family trade built on stone and fire.',
+  },
+  {
+    year: 'Gen 2',
+    name: 'Nihl Storey',
+    role: 'Owner & Jackson’s first chimney sweep',
+    text: 'Owned and operated the business for many years. As the first chimney sweep in the Jackson area, he earned a reputation for quality work and customer service.',
+  },
+  {
+    year: '2020',
+    name: 'Jared Storey',
+    role: 'Owner',
+    text: 'Nihl’s grandson, who inherited his expertise, now proudly leads Storey Fireplace & Chimney into its next chapter.',
+  },
+];
+
+const values = [
+  { icon: 'shield', title: 'Licensed & fully insured', text: 'Certified, highly trained technicians on every job.' },
+  { icon: 'home', title: 'Your home, respected', text: 'We treat your home as if it were our own — tarps down, mess gone.' },
+  { icon: 'users', title: 'Local & family-owned', text: 'Three generations of Storeys serving Jackson County neighbors.' },
+  { icon: 'store', title: 'Full showroom', text: 'Live displays, units and accessories for every fireplace need.' },
+] as const;
+---
+
+<Base
+  title="About Us"
+  description="Family-owned since 1954. Learn the story of Storey Fireplace & Chimney — formerly Storey Stone Co. — and three generations of fireplace craftsmanship in Jackson, MI."
+>
+  <PageHero
+    crumb="About"
+    eyebrow="About Storey"
+    title={`${years} years of keeping <span class="accent">Jackson warm.</span>`}
+    lead="Providing you with excellent service is our top priority. Our products are designed to emit warmth and comfort throughout your home — and we’re equipped to handle installations and repairs."
+    image={heroImg}
+  />
+
+  <section class="section">
+    <div class="container grid-2 intro">
+      <div class="reveal">
+        <span class="eyebrow">Our story</span>
+        <h2>Formerly Storey Stone Co. <span class="accent">Always family.</span></h2>
+        <p class="lead">
+          Storey Fireplace &amp; Chimney is a full-service fireplace company located in the Vandercook Lake area of
+          Jackson, Michigan.
+        </p>
+        <p>
+          Founded by Cary Storey in 1954, the business was passed on to his son Nihl Storey, who owned and operated it for
+          many years. Nihl was the first chimney sweep in the Jackson area and gained a reputation for quality work and
+          customer service. All of his expertise was passed on to his grandson, Jared Storey, who has been the proud owner
+          since 2020.
+        </p>
+        <p>
+          We offer many fireplace and chimney services — from chimney sweeps and inspections to full installation of wood,
+          electric, gas, and pellet-burning units. We are licensed and fully insured, and we take pride in what we do.
+        </p>
+        <div class="intro__actions">
+          <a class="btn" href={site.phoneHref}><Icon name="phone" />Call {site.phone}</a>
+          <a class="btn btn--ghost" href="/services/">Our services <Icon name="arrow" /></a>
+        </div>
+      </div>
+      <div class="intro__media reveal" style="--d:.1s">
+        <Image class="intro__a" src={storyA} alt="Traditional wood fireplace with built-in cabinetry" widths={[500, 800]} sizes="(max-width: 900px) 70vw, 420px" />
+        <Image class="intro__b" src={storyB} alt="Storey Fireplace boom truck at a lakeside home" widths={[400, 700]} sizes="(max-width: 900px) 50vw, 300px" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--dark gens">
+    <div class="container">
+      <div class="section-head section-head--center reveal">
+        <span class="eyebrow">Three generations</span>
+        <h2>A legacy passed <span class="accent">hand to hand.</span></h2>
+      </div>
+      <ol class="gens__list">
+        {
+          gens.map((g, i) => (
+            <li class="reveal" style={`--d:${i * 0.1}s`}>
+              <span class="gens__year">{g.year}</span>
+              <h3>{g.name}</h3>
+              <span class="gens__role">{g.role}</span>
+              <p>{g.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">What we stand for</span>
+          <h2>Experienced pros, <span class="accent">here to help.</span></h2>
+        </div>
+        <p class="lead">
+          Our company is open to you for any kind of fireplace installation or repair you may need. Please don’t hesitate
+          to reach out.
+        </p>
+      </div>
+      <div class="values">
+        {
+          values.map((v, i) => (
+            <div class="value reveal" style={`--d:${i * 0.08}s`}>
+              <span class="value__icon">
+                <Icon name={v.icon} />
+              </span>
+              <h3>{v.title}</h3>
+              <p>{v.text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--mist">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">The showroom</span>
+          <h2>Come see us on <span class="accent">Francis St.</span></h2>
+        </div>
+        <a class="btn btn--ghost" href={site.mapsUrl} target="_blank" rel="noopener">Get directions <Icon name="arrowUpRight" /></a>
+      </div>
+      <div class="strip">
+        {
+          [s1, s2, s3, s4].map((img, i) => (
+            <Image class="reveal" style={`--d:${i * 0.08}s`} src={img} alt="Inside the Storey Fireplace & Chimney showroom" widths={[300, 600]} sizes="(max-width: 700px) 45vw, 280px" />
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+  .intro__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+  .intro__media {
+    position: relative;
+    padding: 0 0 22% 12%;
+  }
+  .intro__media::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 10%;
+    width: 60%;
+    height: 70%;
+    border-radius: var(--radius);
+    background: linear-gradient(135deg, var(--maroon), var(--oxblood));
+  }
+  .intro__media :global(.intro__a) {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+  }
+  .intro__media :global(.intro__b) {
+    position: absolute;
+    right: -4%;
+    bottom: 0;
+    width: 50%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: var(--radius);
+    border: 6px solid #fff;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .gens__list {
+    position: relative;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+  .gens__list::before {
+    content: '';
+    position: absolute;
+    top: 2.1rem;
+    left: 2rem;
+    right: 2rem;
+    height: 1px;
+    background: linear-gradient(90deg, var(--red), rgba(198, 58, 57, 0.1));
+  }
+  .gens__list li {
+    position: relative;
+    padding: 0 2rem 2rem;
+  }
+  .gens__year {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 1.5rem;
+    padding: 0.55rem 1.1rem;
+    border-radius: 999px;
+    background: var(--red);
+    color: #fff;
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    line-height: 1.2;
+  }
+  .gens h3 {
+    font-size: 1.75rem;
+    margin-bottom: 0.25rem;
+  }
+  .gens__role {
+    display: block;
+    margin-bottom: 1rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #ff8a7a;
+  }
+  @media (max-width: 860px) {
+    .gens__list {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+    .gens__list::before {
+      top: 1rem;
+      bottom: 1rem;
+      left: 1rem;
+      right: auto;
+      width: 1px;
+      height: auto;
+      background: linear-gradient(180deg, var(--red), rgba(198, 58, 57, 0.1));
+    }
+    .gens__list li {
+      padding: 0 0 2.5rem 2.75rem;
+    }
+    .gens__year {
+      margin-left: -2.75rem;
+    }
+  }
+
+  .values {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+  .value {
+    padding: 2rem 1.75rem;
+    border-radius: var(--radius);
+    background: var(--mist-2);
+    transition:
+      transform 0.35s var(--ease),
+      background-color 0.35s;
+  }
+  .value:hover {
+    transform: translateY(-4px);
+    background: var(--mist);
+  }
+  .value__icon {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    margin-bottom: 1.5rem;
+    border-radius: 14px;
+    background: #fff;
+    color: var(--red);
+    box-shadow: var(--shadow);
+  }
+  .value h3 {
+    font-size: 1.3rem;
+  }
+  .value p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  @media (max-width: 1000px) {
+    .values {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 520px) {
+    .values {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .strip :global(img) {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: var(--radius);
+  }
+  .strip :global(img:nth-child(even)) {
+    margin-top: 2.5rem;
+  }
+  @media (max-width: 700px) {
+    .strip {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>
