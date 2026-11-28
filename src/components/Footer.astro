@@ -1,0 +1,233 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { nav, site, hours, fmtHour } from '../data/site';
+
+// Group hours the way the shop lists them
+const groups = [
+  { label: 'Mon & Fri', value: `${fmtHour(9)} – ${fmtHour(17)}` },
+  { label: 'Tue – Thu', value: `${fmtHour(9)} – ${fmtHour(16)}` },
+  { label: 'Saturday', value: `${fmtHour(9)} – ${fmtHour(12)}` },
+  { label: 'Sunday', value: 'Closed' },
+];
+void hours;
+const year = new Date().getFullYear();
+---
+
+<footer class="ftr">
+  <div class="ftr__glow" aria-hidden="true"></div>
+  <div class="container">
+    <div class="ftr__grid">
+      <div class="ftr__brand">
+        <Logo tone="light" />
+        <p>
+          A family-owned, full-service fireplace and chimney company in the Vandercook Lake area of Jackson,
+          Michigan. Three generations. Licensed &amp; fully insured.
+        </p>
+        <div class="ftr__social">
+          <a href={site.facebook} target="_blank" rel="noopener" aria-label="Storey on Facebook"
+            ><Icon name="facebook" size={18} /></a
+          >
+          <a href={site.reviewUrl} target="_blank" rel="noopener" aria-label="Storey reviews on Google"
+            ><Icon name="google" size={18} /></a
+          >
+          <a href={site.phoneHref} aria-label="Call Storey"><Icon name="phone" size={18} /></a>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="ftr__h">Explore</h3>
+        <ul class="ftr__list">
+          {
+            nav.map((n) => (
+              <li>
+                <a href={n.href}>{n.label}</a>
+              </li>
+            ))
+          }
+          <li>
+            <a href={site.firebuilder} target="_blank" rel="noopener">Firebuilder App ↗</a>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="ftr__h">Showroom hours</h3>
+        <dl class="ftr__hours">
+          {
+            groups.map((g) => (
+              <div>
+                <dt>{g.label}</dt>
+                <dd>{g.value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+
+      <div>
+        <h3 class="ftr__h">Get in touch</h3>
+        <ul class="ftr__contact">
+          <li>
+            <Icon name="phone" size={18} /><a href={site.phoneHref}>{site.phone}</a>
+          </li>
+          <li>
+            <Icon name="mail" size={18} /><a href={`mailto:${site.email}`}>{site.email}</a>
+          </li>
+          <li>
+            <Icon name="pin" size={18} /><a href={site.mapsUrl} target="_blank" rel="noopener"
+              >{site.address.street}<br />{site.address.city}, {site.address.state} {site.address.zip}</a
+            >
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ftr__wordmark" aria-hidden="true">Storey</div>
+
+    <div class="ftr__bottom">
+      <span>© {year} {site.name}. All rights reserved.</span>
+      <span>Formerly Storey Stone Co. · Est. {site.founded}</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .ftr {
+    position: relative;
+    overflow: hidden;
+    background: var(--ink);
+    color: rgba(255, 255, 255, 0.65);
+    padding-top: clamp(64px, 8vw, 104px);
+    font-size: 0.95rem;
+    isolation: isolate;
+  }
+  .ftr__glow {
+    position: absolute;
+    z-index: -1;
+    left: 50%;
+    bottom: -40%;
+    width: 120%;
+    height: 80%;
+    transform: translateX(-50%);
+    background: radial-gradient(ellipse at center, rgba(198, 58, 57, 0.28), transparent 65%);
+  }
+  .ftr__grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1.1fr 1.3fr;
+    gap: 3rem;
+  }
+  .ftr__brand p {
+    margin: 1.5rem 0;
+    max-width: 38ch;
+  }
+  .ftr__social {
+    display: flex;
+    gap: 0.6rem;
+  }
+  .ftr__social a {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid var(--line-dark);
+    color: #fff;
+    transition:
+      background-color 0.25s,
+      border-color 0.25s;
+  }
+  .ftr__social a:hover {
+    background: var(--red);
+    border-color: var(--red);
+  }
+  .ftr__h {
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #fff;
+    margin-bottom: 1.25rem;
+  }
+  .ftr__list,
+  .ftr__contact {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.7rem;
+  }
+  .ftr a {
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .ftr a:hover {
+    color: #fff;
+  }
+  .ftr__contact li {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+  }
+  .ftr__contact :global(svg) {
+    flex: none;
+    margin-top: 3px;
+    color: #ff7a6b;
+  }
+  .ftr__hours {
+    margin: 0;
+    display: grid;
+    gap: 0.55rem;
+  }
+  .ftr__hours div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 0.55rem;
+    border-bottom: 1px dashed var(--line-dark);
+  }
+  .ftr__hours dd {
+    margin: 0;
+    color: #fff;
+  }
+  .ftr__wordmark {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(5rem, 22vw, 18rem);
+    line-height: 0.8;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    text-align: center;
+    margin-top: clamp(3rem, 6vw, 5rem);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    user-select: none;
+    white-space: nowrap;
+  }
+  .ftr__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    padding-block: 1.5rem;
+    border-top: 1px solid var(--line-dark);
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.45);
+  }
+  @media (max-width: 960px) {
+    .ftr__grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .ftr__brand {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (max-width: 560px) {
+    .ftr__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
