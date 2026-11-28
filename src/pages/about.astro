@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import Photo from '../components/Photo.astro';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
@@ -59,7 +59,7 @@ const values = [
 
   <section class="section">
     <div class="container grid-2 intro">
-      <div class="reveal">
+      <div >
         <span class="eyebrow">Our story</span>
         <h2>Formerly Storey Stone Co. <span class="accent">Always family.</span></h2>
         <p class="lead">
@@ -81,23 +81,23 @@ const values = [
           <a class="btn btn--ghost" href="/services/">Our services <Icon name="arrow" /></a>
         </div>
       </div>
-      <div class="intro__media reveal" style="--d:.1s">
-        <Image class="intro__a" src={storyA} alt="Traditional wood fireplace with built-in cabinetry" widths={[500, 800]} sizes="(max-width: 900px) 70vw, 420px" />
-        <Image class="intro__b" src={storyB} alt="Storey Fireplace boom truck at a lakeside home" widths={[400, 700]} sizes="(max-width: 900px) 50vw, 300px" />
+      <div class="intro__media">
+        <Photo class="intro__a" src={storyA} alt="Traditional wood fireplace with built-in cabinetry" widths={[500, 800]} sizes="(max-width: 900px) 70vw, 420px" />
+        <Photo class="intro__b" src={storyB} alt="Storey Fireplace boom truck at a lakeside home" widths={[400, 700]} sizes="(max-width: 900px) 50vw, 300px" />
       </div>
     </div>
   </section>
 
   <section class="section section--dark gens">
     <div class="container">
-      <div class="section-head section-head--center reveal">
+      <div class="section-head section-head--center">
         <span class="eyebrow">Three generations</span>
         <h2>A legacy passed <span class="accent">hand to hand.</span></h2>
       </div>
       <ol class="gens__list">
         {
           gens.map((g, i) => (
-            <li class="reveal" style={`--d:${i * 0.1}s`}>
+            <li>
               <span class="gens__year">{g.year}</span>
               <h3>{g.name}</h3>
               <span class="gens__role">{g.role}</span>
@@ -111,7 +111,7 @@ const values = [
 
   <section class="section">
     <div class="container">
-      <div class="section-head reveal">
+      <div class="section-head">
         <div>
           <span class="eyebrow">What we stand for</span>
           <h2>Experienced pros, <span class="accent">here to help.</span></h2>
@@ -124,7 +124,7 @@ const values = [
       <div class="values">
         {
           values.map((v, i) => (
-            <div class="value reveal" style={`--d:${i * 0.08}s`}>
+            <div class="value">
               <span class="value__icon">
                 <Icon name={v.icon} />
               </span>
@@ -139,7 +139,7 @@ const values = [
 
   <section class="section section--mist">
     <div class="container">
-      <div class="section-head reveal">
+      <div class="section-head">
         <div>
           <span class="eyebrow">The showroom</span>
           <h2>Come see us on <span class="accent">Francis St.</span></h2>
@@ -149,7 +149,7 @@ const values = [
       <div class="strip">
         {
           [s1, s2, s3, s4].map((img, i) => (
-            <Image class="reveal" style={`--d:${i * 0.08}s`} src={img} alt="Inside the Storey Fireplace & Chimney showroom" widths={[300, 600]} sizes="(max-width: 700px) 45vw, 280px" />
+            <Photo src={img} alt="Inside the Storey Fireplace & Chimney showroom" widths={[300, 600]} sizes="(max-width: 700px) 45vw, 280px" />
           ))
         }
       </div>
@@ -278,13 +278,6 @@ const values = [
     padding: 2rem 1.75rem;
     border-radius: var(--radius);
     background: var(--mist-2);
-    transition:
-      transform 0.35s var(--ease),
-      background-color 0.35s;
-  }
-  .value:hover {
-    transform: translateY(-4px);
-    background: var(--mist);
   }
   .value__icon {
     display: grid;
@@ -327,7 +320,7 @@ const values = [
     object-fit: cover;
     border-radius: var(--radius);
   }
-  .strip :global(img:nth-child(even)) {
+  .strip :global(picture:nth-child(even) img) {
     margin-top: 2.5rem;
   }
   @media (max-width: 700px) {

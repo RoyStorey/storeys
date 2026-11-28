@@ -24,7 +24,7 @@ const ordered = [...hours];
   <section class="section contact">
     <div class="container contact__grid">
       <div class="contact__info">
-        <a class="info reveal" href={site.phoneHref}>
+        <a class="info" href={site.phoneHref}>
           <span class="info__icon"><Icon name="phone" /></span>
           <span>
             <small>Call us</small>
@@ -32,7 +32,7 @@ const ordered = [...hours];
           </span>
           <Icon name="arrowUpRight" class="info__go" />
         </a>
-        <a class="info reveal" style="--d:.06s" href={`mailto:${site.email}`}>
+        <a class="info" href={`mailto:${site.email}`}>
           <span class="info__icon"><Icon name="mail" /></span>
           <span>
             <small>Email</small>
@@ -40,7 +40,7 @@ const ordered = [...hours];
           </span>
           <Icon name="arrowUpRight" class="info__go" />
         </a>
-        <a class="info reveal" style="--d:.12s" href={site.mapsUrl} target="_blank" rel="noopener">
+        <a class="info" href={site.mapsUrl} target="_blank" rel="noopener">
           <span class="info__icon"><Icon name="pin" /></span>
           <span>
             <small>Showroom</small>
@@ -49,7 +49,7 @@ const ordered = [...hours];
           <Icon name="arrowUpRight" class="info__go" />
         </a>
 
-        <div class="hours reveal" style="--d:.18s">
+        <div class="hours">
           <h2><Icon name="clock" /> Hours</h2>
           <ul data-hours>
             {
@@ -63,14 +63,14 @@ const ordered = [...hours];
           </ul>
         </div>
 
-        <div class="socials reveal" style="--d:.24s">
+        <div class="socials">
           <a href={site.facebook} target="_blank" rel="noopener"><Icon name="facebook" size={18} />Facebook</a>
           <a href={site.reviewUrl} target="_blank" rel="noopener"><Icon name="google" size={18} />Google</a>
           <a href={site.firebuilder} target="_blank" rel="noopener"><Icon name="flame" size={18} />Firebuilder App</a>
         </div>
       </div>
 
-      <form class="form reveal" data-contact novalidate>
+      <form class="form" data-contact novalidate action="mailto:Storeyfireplace@gmail.com" method="post" enctype="text/plain">
         <h2>Send us a message</h2>
         <p class="form__sub">Tell us a little about your project and we’ll get back to you.</p>
 
@@ -116,12 +116,21 @@ const ordered = [...hours];
     </div>
   </section>
 
-  <section class="map">
-    <iframe
-      title="Map to Storey Fireplace & Chimney"
-      src={site.mapsEmbed}
-      loading="lazy"
-      referrerpolicy="no-referrer-when-downgrade"></iframe>
+  <!-- Google Maps is heavy (1–2 MB of scripts), so it only loads when asked for -->
+  <section class="map" data-map>
+    <div class="map__facade">
+      <Icon name="pin" size={36} />
+      <p class="map__addr">
+        <strong>{site.address.street}</strong><br />{site.address.city}, {site.address.state} {site.address.zip}
+      </p>
+      <p class="map__hint">In the Vandercook Lake area of Jackson</p>
+      <div class="map__actions">
+        <button class="btn btn--lg" type="button" data-map-load>Show map here</button>
+        <a class="btn btn--light btn--lg" href={site.mapsUrl} target="_blank" rel="noopener"
+          >Open in Google Maps <Icon name="arrowUpRight" /></a
+        >
+      </div>
+    </div>
   </section>
 
   <BrandMarquee />
@@ -146,13 +155,10 @@ const ordered = [...hours];
     border-radius: var(--radius);
     background: var(--mist-2);
     text-decoration: none;
-    transition:
-      background-color 0.3s,
-      transform 0.3s var(--ease);
+    transition: background-color 0.2s;
   }
   .info:hover {
     background: var(--mist);
-    transform: translateX(4px);
   }
   .info__icon {
     display: grid;
@@ -166,7 +172,7 @@ const ordered = [...hours];
   }
   .info small {
     display: block;
-    font-size: 0.75rem;
+    font-size: 0.85rem;
     font-weight: 600;
     letter-spacing: 0.12em;
     text-transform: uppercase;
@@ -364,14 +370,50 @@ const ordered = [...hours];
   }
 
   .map {
-    height: clamp(320px, 45vw, 480px);
-    background: var(--mist);
+    position: relative;
+    height: clamp(360px, 45vw, 480px);
+    background:
+      radial-gradient(ellipse 50% 70% at 50% 100%, rgba(198, 58, 57, 0.35), transparent 70%),
+      var(--ink);
+    color: rgba(255, 255, 255, 0.8);
+  }
+  .map__facade {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    padding: 2rem 1rem;
+    text-align: center;
+  }
+  .map__facade > :global(svg) {
+    color: #ff7a6b;
+    margin-bottom: 0.75rem;
+  }
+  .map__addr {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    line-height: 1.25;
+    color: #fff;
+  }
+  .map__addr strong {
+    font-weight: 500;
+  }
+  .map__hint {
+    margin: 0.5rem 0 1.5rem;
+  }
+  .map__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
   }
   .map iframe {
+    display: block;
     width: 100%;
     height: 100%;
     border: 0;
-    filter: grayscale(0.4) contrast(1.05);
   }
 
   @media (max-width: 900px) {
@@ -388,6 +430,18 @@ const ordered = [...hours];
     }
   }
 </style>
+
+<script is:inline>
+  (function () {
+    var map = document.querySelector('[data-map]');
+    var btn = document.querySelector('[data-map-load]');
+    if (map && btn)
+      btn.addEventListener('click', function () {
+        map.innerHTML =
+          '<iframe title="Map to Storey Fireplace &amp; Chimney" src="https://www.google.com/maps?q=3904+Francis+St,+Jackson,+MI+49203&amp;output=embed"></iframe>';
+      });
+  })();
+</script>
 
 <script>
   import { site } from '../data/site';

@@ -1,0 +1,54 @@
+---
+/**
+ * Lightweight, old-browser-safe image.
+ * - WebP for modern browsers, JPEG fallback for older Safari/Windows browsers that can't show WebP.
+ * - Moderate quality to keep downloads small on slow connections.
+ * - Lazy + async decoding by default so off-screen photos don't slow the first paint.
+ */
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  widths: number[];
+  sizes: string;
+  class?: string;
+  style?: string;
+  quality?: number;
+  eager?: boolean;
+  priority?: boolean;
+  fallback?: 'jpg' | 'png';
+}
+const {
+  src,
+  alt,
+  widths,
+  sizes,
+  class: cls,
+  style,
+  quality = 68,
+  eager = false,
+  priority = false,
+  fallback = 'jpg',
+} = Astro.props;
+// Never upscale past the original
+const w = widths.filter((x) => x <= src.width);
+const safeWidths = w.length ? w : [src.width];
+---
+
+<Picture
+  src={src}
+  alt={alt}
+  widths={safeWidths}
+  width={safeWidths[safeWidths.length - 1]}
+  sizes={sizes}
+  formats={['webp']}
+  fallbackFormat={fallback}
+  quality={quality}
+  loading={eager || priority ? 'eager' : 'lazy'}
+  decoding={priority ? 'sync' : 'async'}
+  fetchpriority={priority ? 'high' : undefined}
+  class={cls}
+  style={style}
+/>

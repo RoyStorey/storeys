@@ -33,7 +33,7 @@ const rest = reviews.filter((r) => !r.featured);
 
   <section class="section">
     <div class="container">
-      <figure class="feature reveal">
+      <figure class="feature">
         <Icon name="quote" size={56} class="feature__mark" />
         <blockquote>
           <p>{featured.text}</p>
@@ -46,10 +46,10 @@ const rest = reviews.filter((r) => !r.featured);
       </figure>
 
       <div class="wall">
-        {rest.map((r, i) => <ReviewCard name={r.name} text={r.text} class="reveal" style={`--d:${(i % 3) * 0.08}s`} />)}
+        {rest.map((r, i) => <ReviewCard name={r.name} text={r.text} />)}
       </div>
 
-      <div class="leave reveal">
+      <div class="leave">
         <div>
           <h2>Worked with us?</h2>
           <p>We’d love to hear about it. Reviews help neighbors find a fireplace company they can trust.</p>

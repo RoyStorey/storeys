@@ -1,5 +1,6 @@
 ---
-import { Image, getImage } from 'astro:assets';
+import { getImage } from 'astro:assets';
+import Photo from '../components/Photo.astro';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
@@ -20,7 +21,7 @@ while (mixed.length < photos.length) {
 
 const items = await Promise.all(
   mixed.map(async (p) => {
-    const full = await getImage({ src: p.src, width: Math.min(1800, p.src.width), format: 'webp' });
+    const full = await getImage({ src: p.src, width: Math.min(1400, p.src.width), format: 'jpg', quality: 72 });
     return { ...p, full: full.src };
   }),
 );
@@ -43,7 +44,7 @@ const counts = Object.fromEntries(
 
   <section class="section gal">
     <div class="container">
-      <div class="filters reveal" role="tablist" aria-label="Filter photos">
+      <div class="filters" role="tablist" aria-label="Filter photos">
         {
           categories.map((c, i) => (
             <button type="button" role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-filter={c.id}>
@@ -58,13 +59,13 @@ const counts = Object.fromEntries(
         {
           items.map((p, i) => (
             <li data-cat={p.cat}>
-              <button type="button" class="tile" data-full={p.full} data-alt={p.alt} data-index={i}>
-                <Image src={p.src} alt={p.alt} widths={[360, 600, 900]} sizes="(max-width: 600px) 46vw, (max-width: 1000px) 31vw, 290px" />
+              <a class="tile" href={p.full} data-full={p.full} data-alt={p.alt} data-index={i}>
+                <Photo src={p.src} alt={p.alt} widths={[360, 600, 900]} sizes="(max-width: 600px) 46vw, (max-width: 1000px) 31vw, 290px" />
                 <span class="tile__zoom" aria-hidden="true">
                   <Icon name="expand" size={18} />
                 </span>
                 <span class="sr-only">Open larger photo</span>
-              </button>
+              </a>
             </li>
           ))
         }
@@ -140,17 +141,12 @@ const counts = Object.fromEntries(
   }
   .masonry li {
     break-inside: avoid;
+    -webkit-column-break-inside: avoid;
+    page-break-inside: avoid;
     margin-bottom: 1rem;
-    animation: tile-in 0.6s var(--ease) both;
   }
   .masonry li[hidden] {
     display: none;
-  }
-  @keyframes tile-in {
-    from {
-      opacity: 0;
-      transform: translateY(16px);
-    }
   }
   .tile {
     position: relative;
@@ -166,9 +162,6 @@ const counts = Object.fromEntries(
   .tile :global(img) {
     width: 100%;
     height: auto;
-    transition:
-      transform 0.8s var(--ease),
-      filter 0.5s;
   }
   .tile::after {
     content: '';
@@ -177,9 +170,6 @@ const counts = Object.fromEntries(
     background: linear-gradient(180deg, transparent 50%, rgba(27, 19, 18, 0.55));
     opacity: 0;
     transition: opacity 0.4s;
-  }
-  .tile:hover :global(img) {
-    transform: scale(1.04);
   }
   .tile:hover::after,
   .tile:focus-visible::after {
@@ -198,15 +188,11 @@ const counts = Object.fromEntries(
     background: #fff;
     color: var(--ink);
     opacity: 0;
-    transform: translateY(6px);
-    transition:
-      opacity 0.35s,
-      transform 0.35s var(--ease);
+    transition: opacity 0.2s;
   }
   .tile:hover .tile__zoom,
   .tile:focus-visible .tile__zoom {
     opacity: 1;
-    transform: none;
   }
   @media (max-width: 600px) {
     .masonry {
@@ -233,15 +219,9 @@ const counts = Object.fromEntries(
   .lb[open] {
     display: grid;
     place-items: center;
-    animation: lb-in 0.3s var(--ease);
   }
   .lb::backdrop {
     background: transparent;
-  }
-  @keyframes lb-in {
-    from {
-      opacity: 0;
-    }
   }
   .lb figure {
     margin: 0;
@@ -256,7 +236,6 @@ const counts = Object.fromEntries(
     width: auto;
     height: auto;
     border-radius: 10px;
-    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
   }
   .lb figcaption {
     font-size: 0.95rem;
@@ -323,9 +302,6 @@ const counts = Object.fromEntries(
       tabs.forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
       items.forEach((li) => {
         li.hidden = f !== 'all' && li.dataset.cat !== f;
-        li.style.animation = 'none';
-        void li.offsetWidth;
-        li.style.animation = '';
       });
     }),
   );
@@ -334,7 +310,7 @@ const counts = Object.fromEntries(
   const img = dlg.querySelector<HTMLImageElement>('[data-lb-img]')!;
   const cap = dlg.querySelector<HTMLElement>('[data-lb-cap]')!;
   const count = dlg.querySelector<HTMLElement>('[data-lb-count]')!;
-  let list: HTMLButtonElement[] = [];
+  let list: HTMLAnchorElement[] = [];
   let idx = 0;
 
   const show = (i: number) => {
@@ -346,9 +322,13 @@ const counts = Object.fromEntries(
     count.textContent = `${idx + 1} / ${list.length}`;
   };
 
-  document.querySelectorAll<HTMLButtonElement>('.tile').forEach((btn) =>
-    btn.addEventListener('click', () => {
-      list = items.filter((li) => !li.hidden).map((li) => li.querySelector<HTMLButtonElement>('.tile')!);
+  // Older browsers without <dialog> just follow the link to the full-size photo.
+  const canDialog = typeof dlg.showModal === 'function';
+  document.querySelectorAll<HTMLAnchorElement>('.tile').forEach((btn) =>
+    btn.addEventListener('click', (e) => {
+      if (!canDialog) return;
+      e.preventDefault();
+      list = items.filter((li) => !li.hidden).map((li) => li.querySelector<HTMLAnchorElement>('.tile')!);
       show(list.indexOf(btn));
       dlg.showModal();
       document.body.style.overflow = 'hidden';

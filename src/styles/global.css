@@ -1,5 +1,5 @@
-@import '@fontsource-variable/fraunces';
-@import '@fontsource-variable/inter';
+/* One web font only (headings). Body text uses the computer's built-in font: zero download. */
+@import '@fontsource-variable/fraunces/wght.css';
 
 /* ---------- Tokens (from the original Storey palette) ---------- */
 :root {
@@ -14,17 +14,17 @@
   --mist: #e1e5ef;
   --mist-2: #eef0f5;
   --paper: #ffffff;
-  --muted: #5f5a59;
+  --muted: #4a4443;
   --line: rgba(51, 51, 51, 0.12);
   --line-dark: rgba(255, 255, 255, 0.12);
 
   --font-display: 'Fraunces Variable', 'Times New Roman', serif;
-  --font-body: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 
   --radius: 18px;
   --radius-sm: 10px;
-  --shadow: 0 1px 2px rgba(27, 19, 18, 0.06), 0 12px 32px -12px rgba(27, 19, 18, 0.22);
-  --shadow-lg: 0 30px 60px -20px rgba(27, 19, 18, 0.45);
+  --shadow: 0 2px 10px rgba(27, 19, 18, 0.1);
+  --shadow-lg: 0 12px 28px -8px rgba(27, 19, 18, 0.35);
   --container: 1200px;
   --gutter: clamp(16px, 4vw, 40px);
   --section: clamp(72px, 10vw, 128px);
@@ -44,7 +44,7 @@ html {
 body {
   margin: 0;
   font-family: var(--font-body);
-  font-size: 1.0625rem;
+  font-size: 1.125rem;
   line-height: 1.65;
   color: var(--char);
   background: var(--paper);
@@ -130,9 +130,9 @@ p {
   align-items: center;
   gap: 0.6em;
   font-family: var(--font-body);
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--red);
   margin-bottom: 1.1rem;
@@ -203,22 +203,19 @@ p {
   background: var(--bg);
   color: var(--fg);
   font-weight: 600;
-  font-size: 0.975rem;
-  line-height: 1;
+  font-size: 1.05rem;
+  line-height: 1.1;
   text-decoration: none;
   cursor: pointer;
   white-space: nowrap;
+  background-color: var(--bg);
   transition:
-    transform 0.25s var(--ease),
-    background-color 0.25s var(--ease),
-    box-shadow 0.25s var(--ease),
-    color 0.25s var(--ease),
-    border-color 0.25s var(--ease);
+    background-color 0.2s,
+    color 0.2s,
+    border-color 0.2s;
 }
 .btn:hover {
-  transform: translateY(-2px);
   --bg: var(--red-strong);
-  box-shadow: 0 12px 24px -10px rgba(198, 58, 57, 0.7);
 }
 .btn svg {
   width: 1.1em;
@@ -233,7 +230,6 @@ p {
 .btn--ghost:hover {
   --bg: var(--ink);
   --fg: #fff;
-  box-shadow: none;
 }
 .btn--light {
   --bg: transparent;
@@ -243,7 +239,6 @@ p {
 .btn--light:hover {
   --bg: #fff;
   --fg: var(--ink);
-  box-shadow: none;
 }
 .btn--white {
   --bg: #fff;
@@ -252,7 +247,6 @@ p {
 .btn--white:hover {
   --bg: var(--ink);
   --fg: #fff;
-  box-shadow: none;
 }
 .btn--lg {
   font-size: 1.05rem;
@@ -293,7 +287,7 @@ p {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0.4;
+  opacity: 0.45;
 }
 .page-hero::after {
   content: '';
@@ -314,8 +308,8 @@ p {
 .crumbs {
   display: flex;
   gap: 0.5rem;
-  font-size: 0.85rem;
-  color: rgba(255, 255, 255, 0.55);
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.7);
   margin-bottom: 1.25rem;
 }
 .crumbs a {
@@ -353,35 +347,47 @@ p {
   }
 }
 
-/* ---------- Reveal on scroll ---------- */
-.reveal {
-  opacity: 0;
-  transform: translateY(24px);
-  transition:
-    opacity 0.9s var(--ease),
-    transform 0.9s var(--ease);
-  transition-delay: var(--d, 0s);
-}
-.reveal.is-in {
-  opacity: 1;
-  transform: none;
-}
+/* ---------- Motion ---------- */
+/* No scroll-triggered animations: content is always visible, even if scripts don't run. */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
+    transition: none !important;
+    animation: none !important;
   }
 }
+
+/* <picture> wrappers shouldn't affect layout; the <img> inside is the real box. */
+picture {
+  display: contents;
+}
+picture > source {
+  display: none;
+}
+
+/* ---------- Older browsers (Safari < 15, old Edge) ---------- */
+/* Fallback heights where layout relies on aspect-ratio. */
+@supports not (aspect-ratio: 1 / 1) {
+  .hero__media {
+    height: 600px;
+  }
+  .fuel {
+    height: 380px;
+  }
+  .svc__img,
+  .story__media img,
+  .svc-row__media img {
+    height: 300px;
+  }
+  .showroom__bento {
+    height: 560px;
+  }
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
