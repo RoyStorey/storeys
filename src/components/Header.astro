@@ -51,8 +51,8 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
         <span>{site.phone}</span>
       </a>
       <button class="hdr__toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
-        <span class="sr-only">Menu</span>
-        <span class="burger"><span></span><span></span></span>
+        <span class="burger" aria-hidden="true"><span></span><span></span></span>
+        <span class="hdr__toggle-lbl" data-menu-label>Menu</span>
       </button>
     </div>
   </div>
@@ -197,13 +197,16 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
   }
   .hdr__toggle {
     display: none;
-    width: 46px;
+    align-items: center;
+    gap: 0.6rem;
     height: 46px;
-    border-radius: 50%;
-    border: 1px solid rgba(255, 255, 255, 0.25);
+    padding: 0 1.1rem 0 1rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
     background: transparent;
     cursor: pointer;
-    place-items: center;
+    font-size: 1rem;
+    font-weight: 600;
   }
   .burger {
     position: relative;
@@ -342,18 +345,16 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
       display: none;
     }
     .hdr__toggle {
-      display: grid;
+      display: inline-flex;
+    }
+  }
+  @media (max-width: 760px) {
+    /* The fixed bottom bar has the call button on phones */
+    .hdr__call {
+      display: none;
     }
   }
   @media (max-width: 560px) {
-    .hdr__call span {
-      display: none;
-    }
-    .hdr__call {
-      width: 46px;
-      height: 46px;
-      padding: 0;
-    }
     .hdr__main {
       height: 72px;
     }
@@ -392,6 +393,8 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
       menu.hidden = !open;
       header.classList.toggle('menu-open', open);
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      var lbl = toggle.querySelector('[data-menu-label]');
+      if (lbl) lbl.textContent = open ? 'Close' : 'Menu';
       document.body.style.overflow = open ? 'hidden' : '';
     }
     toggle.addEventListener('click', function () {

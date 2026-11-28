@@ -204,6 +204,29 @@ const counts = Object.fromEntries(
     }
   }
 
+  @media (max-width: 640px) {
+    .filters {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .filters button {
+      justify-content: space-between;
+      padding: 0.75rem 0.85rem;
+      border-radius: 14px;
+      font-size: 0.95rem;
+      line-height: 1.25;
+      text-align: left;
+    }
+    .filters button span {
+      flex: none;
+    }
+    .filters button:first-child {
+      grid-column: 1 / -1;
+    }
+  }
+
   /* Lightbox */
   .lb {
     width: 100vw;

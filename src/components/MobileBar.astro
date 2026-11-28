@@ -1,0 +1,72 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+---
+
+<!-- Always-visible quick actions on phones (hidden on larger screens) -->
+<nav class="mbar" aria-label="Quick actions">
+  <a class="mbar__call" href={site.phoneHref}>
+    <Icon name="phone" size={22} />
+    <span>Call us</span>
+  </a>
+  <a href="/contact/">
+    <Icon name="mail" size={22} />
+    <span>Message</span>
+  </a>
+  <a href={site.mapsUrl} target="_blank" rel="noopener">
+    <Icon name="pin" size={22} />
+    <span>Directions</span>
+  </a>
+</nav>
+
+<style>
+  .mbar {
+    display: none;
+  }
+  @media (max-width: 760px) {
+    .mbar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr;
+      gap: 8px;
+      padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px));
+      background: #fff;
+      border-top: 1px solid var(--line);
+      box-shadow: 0 -4px 16px rgba(27, 19, 18, 0.08);
+    }
+    .mbar a {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      min-height: 56px;
+      border-radius: 14px;
+      background: var(--mist-2);
+      color: var(--ink);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .mbar a:active {
+      background: var(--mist);
+    }
+    .mbar .mbar__call {
+      flex-direction: row;
+      gap: 8px;
+      background: var(--red);
+      color: #fff;
+      font-size: 1.05rem;
+    }
+    .mbar .mbar__call:active {
+      background: var(--red-strong);
+    }
+    .mbar :global(svg) {
+      flex: none;
+    }
+  }
+</style>

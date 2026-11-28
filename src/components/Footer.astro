@@ -228,6 +228,19 @@ const year = new Date().getFullYear();
   @media (max-width: 560px) {
     .ftr__grid {
       grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+    .ftr__list {
+      grid-template-columns: 1fr 1fr;
+      gap: 0.35rem 1rem;
+    }
+    .ftr__list a,
+    .ftr__contact a {
+      display: inline-block;
+      padding-block: 0.4rem;
+    }
+    .ftr__bottom {
+      flex-direction: column;
     }
   }
 </style>
