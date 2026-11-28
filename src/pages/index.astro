@@ -1,0 +1,974 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import BrandMarquee from '../components/BrandMarquee.astro';
+import ReviewCard from '../components/ReviewCard.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site, reviews } from '../data/site';
+import { services } from '../data/services';
+
+import heroMain from '../assets/gallery/19.jpg';
+import heroSide from '../assets/photos/stone-arch-fireplace.jpg';
+import brick from '../assets/photos/brick-texture.jpg';
+import storyImg from '../assets/gallery/09.jpg';
+import storyImg2 from '../assets/gallery/03.jpg';
+
+import fuelWood from '../assets/photos/wood-stove.jpg';
+import fuelGas from '../assets/photos/linear-gas-wall.jpg';
+import fuelElectric from '../assets/photos/electric-linear.png';
+import fuelPellet from '../assets/gallery/07.jpg';
+
+import show1 from '../assets/showroom/showroom-1.jpg';
+import show2 from '../assets/showroom/showroom-6.jpg';
+import show3 from '../assets/showroom/showroom-5.jpg';
+
+import w1 from '../assets/gallery/05.jpg';
+import w2 from '../assets/gallery/04.jpg';
+import w3 from '../assets/gallery/08.jpg';
+import w4 from '../assets/gallery/16.jpg';
+import w5 from '../assets/gallery/15.jpg';
+import w6 from '../assets/gallery/20.jpg';
+
+const years = new Date().getFullYear() - site.founded;
+
+const fuels = [
+  { name: 'Wood', icon: 'log', img: fuelWood, text: 'Classic crackle and radiant heat from high-efficiency stoves and inserts.' },
+  { name: 'Gas', icon: 'flame', img: fuelGas, text: 'Instant, clean flame at the push of a button — linear, traditional or log sets.' },
+  { name: 'Electric', icon: 'bolt', img: fuelElectric, text: 'Vent-free ambience anywhere in the home, with realistic modern flames.' },
+  { name: 'Pellet', icon: 'pellet', img: fuelPellet, text: 'Thermostat-controlled, efficient heat with automatic feed and long burn times.' },
+] as const;
+
+const work = [
+  { img: w1, alt: 'White stacked-stone gas fireplace below a mounted TV' },
+  { img: w2, alt: 'Fieldstone fireplace for American Legion Post 557' },
+  { img: w3, alt: 'Gray stacked-stone fireplace wall' },
+  { img: w4, alt: 'Stone chimney with new crown and cap on a rooftop' },
+  { img: w5, alt: 'Stone corner fireplace with wood stove' },
+  { img: w6, alt: 'Wood stove installed on a stone hearth' },
+];
+
+const featured = reviews.find((r) => r.featured)!;
+const others = reviews.filter((r) => ['Jen Gallagher', 'Bobert3659'].includes(r.name));
+---
+
+<Base title="Fireplace & Chimney Services Jackson MI | Storey Fireplace & Chimney">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero__bg" aria-hidden="true">
+      <Image src={brick} alt="" widths={[1000, 2000]} sizes="100vw" loading="eager" />
+    </div>
+    <div class="container hero__grid">
+      <div class="hero__copy on-dark">
+        <span class="eyebrow hero__in" style="--d:.05s">Jackson, Michigan · Est. {site.founded}</span>
+        <h1 class="hero__in" style="--d:.15s">
+          Three generations<br />of <span class="accent">fire &amp; stone.</span>
+        </h1>
+        <p class="lead hero__in" style="--d:.25s">
+          Full-service fireplace and chimney company — from sweeps and inspections to complete installations of wood,
+          gas, electric and pellet units. Licensed, fully insured, and proud of what we do.
+        </p>
+        <div class="hero__actions hero__in" style="--d:.35s">
+          <a class="btn btn--lg" href="/contact/">Get a free quote <Icon name="arrow" /></a>
+          <a class="btn btn--light btn--lg" href={site.phoneHref}><Icon name="phone" />{site.phone}</a>
+        </div>
+        <dl class="hero__stats hero__in" style="--d:.45s">
+          <div><dt>{years}+</dt><dd>Years serving Jackson</dd></div>
+          <div><dt>3</dt><dd>Generations of Storeys</dd></div>
+          <div><dt>5.0<span>★</span></dt><dd>Google rating</dd></div>
+        </dl>
+      </div>
+
+      <div class="hero__media" aria-hidden="false">
+        <div class="hero__img hero__img--main">
+          <Image
+            src={heroMain}
+            alt="Stacked-stone fireplace with a rustic wood mantel installed by Storey"
+            widths={[480, 720, 1000]}
+            sizes="(max-width: 900px) 80vw, 460px"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </div>
+        <div class="hero__img hero__img--side">
+          <Image
+            src={heroSide}
+            alt="Arched stone wood-burning fireplace beside a staircase"
+            widths={[400, 800]}
+            sizes="(max-width: 900px) 50vw, 300px"
+            loading="eager"
+          />
+        </div>
+        <div class="hero__badge">
+          <Icon name="shield" />
+          <span><strong>Licensed &amp; insured</strong>Certified technicians</span>
+        </div>
+      </div>
+    </div>
+    <a href="#story" class="hero__scroll" aria-label="Scroll to our story"><span></span></a>
+  </section>
+
+  <BrandMarquee />
+
+  <!-- STORY -->
+  <section class="section story" id="story">
+    <div class="container grid-2">
+      <div class="story__media reveal">
+        <div class="story__frame"></div>
+        <Image
+          class="story__img"
+          src={storyImg}
+          alt="River rock fireplace with a gas insert and wood mantel"
+          widths={[500, 900]}
+          sizes="(max-width: 900px) 90vw, 520px"
+        />
+        <Image
+          class="story__img2"
+          src={storyImg2}
+          alt="Storey Fireplace boom truck at a chimney job"
+          widths={[300, 600]}
+          sizes="240px"
+        />
+        <div class="story__year"><span>Since</span>{site.founded}</div>
+      </div>
+
+      <div class="reveal" style="--d:.1s">
+        <span class="eyebrow">Our story</span>
+        <h2>A Jackson family business, <span class="accent">built on trust.</span></h2>
+        <p class="lead">
+          Previously known as Storey Stone Co., we’re a full-service fireplace company in the Vandercook Lake area of
+          Jackson, Michigan.
+        </p>
+        <ol class="timeline">
+          <li>
+            <span class="timeline__year">1954</span>
+            <div><strong>Cary Storey</strong> founds Storey Stone Co.</div>
+          </li>
+          <li>
+            <span class="timeline__year">Next gen</span>
+            <div>
+              <strong>Nihl Storey</strong> becomes the first chimney sweep in the Jackson area, earning a reputation for
+              quality and service.
+            </div>
+          </li>
+          <li>
+            <span class="timeline__year">2020</span>
+            <div><strong>Jared Storey</strong>, Nihl’s grandson, takes the reins as proud owner.</div>
+          </li>
+        </ol>
+        <a href="/about/" class="link-arrow">More about us <Icon name="arrow" /></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section section--mist">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">What we do</span>
+          <h2>Everything your fireplace <span class="accent">needs.</span></h2>
+        </div>
+        <a href="/services/" class="btn btn--ghost">All services <Icon name="arrow" /></a>
+      </div>
+      <div class="svc-grid">
+        {
+          services.map((s, i) => (
+            <a href={`/services/#${s.slug}`} class="svc reveal" style={`--d:${i * 0.08}s`}>
+              <div class="svc__img">
+                <Image src={s.image} alt={s.alt} widths={[400, 700]} sizes="(max-width: 600px) 90vw, (max-width: 1100px) 45vw, 280px" />
+              </div>
+              <div class="svc__body">
+                <span class="svc__icon"><Icon name={s.icon} /></span>
+                <h3>{s.title}</h3>
+                <p>{s.short}</p>
+                <span class="link-arrow">Learn more <Icon name="arrow" /></span>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- FUELS -->
+  <section class="section section--dark fuels">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">Every kind of fire</span>
+          <h2>Wood, gas, electric <span class="accent">&amp; pellet.</span></h2>
+        </div>
+        <p class="lead">
+          Our showroom is full of units and accessories from the brands we trust. We’ll help you choose the right fit —
+          then install it right.
+        </p>
+      </div>
+      <div class="fuel-grid">
+        {
+          fuels.map((f, i) => (
+            <article class="fuel reveal" style={`--d:${i * 0.08}s`}>
+              <Image src={f.img} alt={`${f.name} fireplace`} widths={[400, 800]} sizes="(max-width: 700px) 90vw, 300px" />
+              <div class="fuel__body">
+                <span class="fuel__icon">
+                  <Icon name={f.icon} />
+                </span>
+                <h3>{f.name}</h3>
+                <p>{f.text}</p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- SHOWROOM -->
+  <section class="section showroom">
+    <div class="container showroom__grid">
+      <div class="showroom__copy reveal">
+        <span class="eyebrow">Visit us</span>
+        <h2>See it burn in our <span class="accent">showroom.</span></h2>
+        <p class="lead">
+          Walk through live displays of stoves, inserts and fireplaces, plus tools, screens and accessories for every
+          hearth.
+        </p>
+        <ul class="showroom__info">
+          <li>
+            <Icon name="pin" />
+            <div>
+              <strong>{site.address.street}</strong>
+              {site.address.city}, {site.address.state} {site.address.zip}
+            </div>
+          </li>
+          <li>
+            <Icon name="clock" />
+            <div>
+              <strong>Mon &amp; Fri 9–5 · Tue–Thu 9–4</strong>
+              Saturday 9–12 · Sunday closed
+            </div>
+          </li>
+        </ul>
+        <div class="hero__actions">
+          <a class="btn" href={site.mapsUrl} target="_blank" rel="noopener">Get directions <Icon name="arrowUpRight" /></a>
+          <a class="btn btn--ghost" href={site.firebuilder} target="_blank" rel="noopener">Try the Firebuilder App</a>
+        </div>
+      </div>
+      <div class="showroom__bento">
+        <Image class="reveal" src={show1} alt="Storey showroom floor with stoves and fireplaces on display" widths={[600, 1000]} sizes="(max-width: 900px) 90vw, 560px" />
+        <Image class="reveal" style="--d:.1s" src={show2} alt="Wood stoves and a mantel display in the showroom" widths={[300, 600]} sizes="(max-width: 900px) 45vw, 270px" />
+        <Image class="reveal" style="--d:.2s" src={show3} alt="Fireplace vignette with seating in the showroom" widths={[300, 600]} sizes="(max-width: 900px) 45vw, 270px" />
+      </div>
+    </div>
+  </section>
+
+  <!-- RECENT WORK -->
+  <section class="section section--mist">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">Recent work</span>
+          <h2>Craftsmanship you can <span class="accent">feel.</span></h2>
+        </div>
+        <a href="/gallery/" class="btn btn--ghost">View the full gallery <Icon name="arrow" /></a>
+      </div>
+      <div class="work">
+        {
+          work.map((w, i) => (
+            <a href="/gallery/" class={`work__item work__item--${i + 1} reveal`} style={`--d:${(i % 3) * 0.08}s`}>
+              <Image src={w.img} alt={w.alt} widths={[400, 800]} sizes="(max-width: 700px) 50vw, 400px" />
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="section reviews">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">Reviews</span>
+          <h2>Neighbors who <span class="accent">trust us.</span></h2>
+        </div>
+        <div class="rating">
+          <span class="rating__num">5.0</span>
+          <div>
+            <span class="stars">{Array.from({ length: 5 }).map(() => <Icon name="star" />)}</span>
+            <small>Rated by homeowners on Google</small>
+          </div>
+        </div>
+      </div>
+      <div class="reviews__grid">
+        <figure class="quote reveal">
+          <Icon name="quote" class="quote__mark" size={48} />
+          <blockquote>
+            “Jared and his crew did an A+ job and it came out better than I imagined… I have been told that our new
+            fireplace looks as if it’s always been in my home.”
+          </blockquote>
+          <figcaption>
+            <strong>{featured.name}</strong>
+            <span>River rock gas fireplace</span>
+          </figcaption>
+        </figure>
+        {others.map((r, i) => <ReviewCard name={r.name} text={r.text} clamp class="reveal" style={`--d:${(i + 1) * 0.08}s`} />)}
+      </div>
+      <div class="reviews__more reveal">
+        <a href="/reviews/" class="link-arrow">Read all reviews <Icon name="arrow" /></a>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+  /* HERO */
+  .hero {
+    position: relative;
+    isolation: isolate;
+    min-height: min(100svh, 980px);
+    display: flex;
+    align-items: center;
+    padding-block: 160px 100px;
+    background: var(--ink);
+    color: rgba(255, 255, 255, 0.8);
+    overflow: hidden;
+  }
+  .hero__bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+  .hero__bg :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.55;
+  }
+  .hero__bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 50% 60% at 75% 55%, rgba(198, 58, 57, 0.45), transparent 70%),
+      radial-gradient(ellipse 40% 40% at 78% 70%, rgba(255, 231, 20, 0.08), transparent 70%),
+      linear-gradient(90deg, rgba(27, 19, 18, 0.96) 0%, rgba(27, 19, 18, 0.8) 50%, rgba(27, 19, 18, 0.55) 100%);
+  }
+  .hero__grid {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: clamp(2rem, 6vw, 6rem);
+    align-items: center;
+  }
+  .hero h1 {
+    color: #fff;
+    font-weight: 400;
+    margin-bottom: 1.5rem;
+  }
+  .hero .lead {
+    margin-bottom: 2.25rem;
+  }
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .hero__stats {
+    display: flex;
+    gap: clamp(1.5rem, 4vw, 3rem);
+    margin: 3.25rem 0 0;
+    padding-top: 2rem;
+    border-top: 1px solid var(--line-dark);
+  }
+  .hero__stats dt {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.5vw, 2.75rem);
+    line-height: 1;
+    color: #fff;
+  }
+  .hero__stats dt span {
+    font-size: 0.6em;
+    color: #f4b400;
+    margin-left: 0.15em;
+    vertical-align: 0.3em;
+  }
+  .hero__stats dd {
+    margin: 0.5rem 0 0;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.6);
+  }
+  .hero__in {
+    opacity: 0;
+    transform: translateY(18px);
+    animation: rise 1s var(--ease) forwards;
+    animation-delay: var(--d, 0s);
+  }
+  @keyframes rise {
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .hero__media {
+    position: relative;
+    justify-self: end;
+    width: min(100%, 520px);
+    aspect-ratio: 5 / 6;
+  }
+  .hero__img {
+    position: absolute;
+    overflow: hidden;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+  }
+  .hero__img :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .hero__img--main {
+    inset: 0 0 8% 14%;
+    animation: float-in 1.2s var(--ease) 0.2s both;
+  }
+  .hero__img--side {
+    left: 0;
+    bottom: 0;
+    width: 52%;
+    aspect-ratio: 4 / 3;
+    border: 6px solid var(--ink);
+    animation: float-in 1.2s var(--ease) 0.45s both;
+  }
+  @keyframes float-in {
+    from {
+      opacity: 0;
+      transform: translateY(40px) scale(0.97);
+    }
+  }
+  .hero__badge {
+    position: absolute;
+    right: -4%;
+    bottom: 18%;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.85rem 1.1rem;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.95);
+    color: var(--ink);
+    box-shadow: var(--shadow-lg);
+    font-size: 0.8rem;
+    line-height: 1.3;
+    animation: float-in 1.2s var(--ease) 0.7s both;
+  }
+  .hero__badge :global(svg) {
+    width: 34px;
+    height: 34px;
+    padding: 7px;
+    border-radius: 10px;
+    background: var(--red);
+    color: #fff;
+  }
+  .hero__badge strong {
+    display: block;
+    font-size: 0.9rem;
+  }
+  .hero__scroll {
+    position: absolute;
+    left: 50%;
+    bottom: 28px;
+    width: 26px;
+    height: 42px;
+    margin-left: -13px;
+    border: 1.5px solid rgba(255, 255, 255, 0.35);
+    border-radius: 20px;
+  }
+  .hero__scroll span {
+    position: absolute;
+    left: 50%;
+    top: 8px;
+    width: 3px;
+    height: 8px;
+    margin-left: -1.5px;
+    border-radius: 2px;
+    background: #fff;
+    animation: scroll 1.8s var(--ease) infinite;
+  }
+  @keyframes scroll {
+    60% {
+      transform: translateY(12px);
+      opacity: 0;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+  @media (max-width: 900px) {
+    .hero {
+      padding-block: 140px 80px;
+    }
+    .hero__grid {
+      grid-template-columns: 1fr;
+    }
+    .hero__media {
+      justify-self: center;
+      width: min(100%, 440px);
+    }
+    .hero__badge {
+      right: 0;
+    }
+    .hero__scroll {
+      display: none;
+    }
+  }
+  @media (max-width: 560px) {
+    .hero__actions .btn {
+      width: 100%;
+    }
+    .hero__stats {
+      gap: 1.25rem;
+      justify-content: space-between;
+    }
+  }
+
+  /* STORY */
+  .story__media {
+    position: relative;
+    padding: 0 12% 14% 0;
+  }
+  .story__frame {
+    position: absolute;
+    inset: 6% 6% 8% -4%;
+    border-radius: var(--radius);
+    background: linear-gradient(135deg, var(--maroon), var(--oxblood));
+  }
+  .story__media :global(.story__img) {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+  }
+  .story__media :global(.story__img2) {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 46%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: var(--radius);
+    border: 6px solid #fff;
+    box-shadow: var(--shadow-lg);
+  }
+  .story__year {
+    position: absolute;
+    top: 8%;
+    right: 2%;
+    display: grid;
+    place-items: center;
+    width: 112px;
+    height: 112px;
+    border-radius: 50%;
+    background: var(--red);
+    color: #fff;
+    font-family: var(--font-display);
+    font-size: 1.9rem;
+    line-height: 1;
+    text-align: center;
+    box-shadow: var(--shadow-lg);
+    align-content: center;
+  }
+  .story__year span {
+    display: block;
+    font-family: var(--font-body);
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    opacity: 0.85;
+    margin-bottom: 0.2rem;
+  }
+  .timeline {
+    list-style: none;
+    margin: 2rem 0 2.25rem;
+    padding: 0;
+    display: grid;
+    gap: 0;
+  }
+  .timeline li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 96px 1fr;
+    gap: 1.25rem;
+    padding: 1rem 0;
+    border-top: 1px solid var(--line);
+  }
+  .timeline li:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+  .timeline__year {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    color: var(--red);
+    line-height: 1.3;
+  }
+  .timeline strong {
+    color: var(--ink);
+  }
+
+  /* SERVICES */
+  .svc-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+  .svc {
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border-radius: var(--radius);
+    overflow: hidden;
+    text-decoration: none;
+    box-shadow: 0 1px 2px rgba(27, 19, 18, 0.05);
+    transition:
+      transform 0.4s var(--ease),
+      box-shadow 0.4s var(--ease);
+  }
+  .svc:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+  }
+  .svc__img {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+  }
+  .svc__img :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s var(--ease);
+  }
+  .svc:hover .svc__img :global(img) {
+    transform: scale(1.06);
+  }
+  .svc__body {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 2.25rem 1.5rem 1.6rem;
+  }
+  .svc__icon {
+    position: absolute;
+    top: -26px;
+    left: 1.5rem;
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: var(--red);
+    color: #fff;
+    box-shadow: 0 10px 20px -8px rgba(198, 58, 57, 0.8);
+  }
+  .svc h3 {
+    font-size: 1.35rem;
+  }
+  .svc p {
+    color: var(--muted);
+    font-size: 0.95rem;
+    flex: 1;
+  }
+  @media (max-width: 1100px) {
+    .svc-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 600px) {
+    .svc-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* FUELS */
+  .fuels {
+    position: relative;
+    overflow: hidden;
+  }
+  .fuels::before {
+    content: '';
+    position: absolute;
+    right: -20%;
+    top: -30%;
+    width: 70%;
+    height: 90%;
+    background: radial-gradient(ellipse, rgba(198, 58, 57, 0.22), transparent 65%);
+    pointer-events: none;
+  }
+  .fuel-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+  .fuel {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    border-radius: var(--radius);
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .fuel :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+    transition: transform 0.9s var(--ease);
+  }
+  .fuel::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(180deg, rgba(27, 19, 18, 0) 30%, rgba(27, 19, 18, 0.92) 100%);
+    transition: background 0.5s var(--ease);
+  }
+  .fuel:hover :global(img) {
+    transform: scale(1.08);
+  }
+  .fuel:hover::after {
+    background: linear-gradient(180deg, rgba(89, 11, 2, 0.15) 0%, rgba(27, 19, 18, 0.95) 100%);
+  }
+  .fuel__body {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: 1.5rem;
+  }
+  .fuel__icon {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-bottom: 1rem;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: #fff;
+  }
+  .fuel h3 {
+    font-size: 1.75rem;
+    margin-bottom: 0.35rem;
+  }
+  .fuel p {
+    margin: 0;
+    font-size: 0.92rem;
+    color: rgba(255, 255, 255, 0.75);
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition:
+      max-height 0.5s var(--ease),
+      opacity 0.5s var(--ease);
+  }
+  .fuel:hover p,
+  .fuel:focus-within p {
+    max-height: 8em;
+    opacity: 1;
+  }
+  @media (hover: none) {
+    .fuel p {
+      max-height: none;
+      opacity: 1;
+    }
+  }
+  @media (max-width: 1000px) {
+    .fuel-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 520px) {
+    .fuel-grid {
+      grid-template-columns: 1fr;
+    }
+    .fuel {
+      aspect-ratio: 4 / 3;
+    }
+  }
+
+  /* SHOWROOM */
+  .showroom__grid {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: clamp(2rem, 6vw, 6rem);
+    align-items: center;
+  }
+  .showroom__info {
+    list-style: none;
+    margin: 2rem 0;
+    padding: 0;
+    display: grid;
+    gap: 1.25rem;
+  }
+  .showroom__info li {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+  .showroom__info :global(svg) {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    padding: 10px;
+    border-radius: 12px;
+    background: var(--mist);
+    color: var(--red);
+  }
+  .showroom__info strong {
+    display: block;
+    color: var(--ink);
+  }
+  .showroom__info div {
+    color: var(--muted);
+  }
+  .showroom__bento {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1.25fr 1fr;
+    gap: 1rem;
+    aspect-ratio: 1 / 1;
+  }
+  .showroom__bento :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: var(--radius);
+  }
+  .showroom__bento :global(img:first-child) {
+    grid-column: 1 / -1;
+  }
+  @media (max-width: 900px) {
+    .showroom__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* WORK */
+  .work {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: 220px;
+    gap: 1rem;
+  }
+  .work__item {
+    position: relative;
+    display: block;
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .work__item :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s var(--ease);
+  }
+  .work__item:hover :global(img) {
+    transform: scale(1.05);
+  }
+  .work__item--1 {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+  .work__item--2 {
+    grid-row: span 2;
+  }
+  .work__item--6 {
+    grid-column: span 2;
+  }
+  @media (max-width: 800px) {
+    .work {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-auto-rows: 180px;
+    }
+    .work__item--6 {
+      grid-column: span 1;
+    }
+    .work__item--2 {
+      grid-row: span 1;
+    }
+  }
+
+  /* REVIEWS */
+  .rating {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .rating__num {
+    font-family: var(--font-display);
+    font-size: 3.5rem;
+    line-height: 1;
+    color: var(--ink);
+  }
+  .rating small {
+    display: block;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+  .reviews__grid {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr 1fr;
+    gap: 1.25rem;
+  }
+  .quote {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    margin: 0;
+    padding: clamp(2rem, 4vw, 3rem);
+    border-radius: var(--radius);
+    background: linear-gradient(150deg, var(--maroon), var(--ink) 85%);
+    color: #fff;
+    overflow: hidden;
+  }
+  .quote :global(.quote__mark) {
+    color: var(--red);
+    margin-bottom: 1.5rem;
+  }
+  .quote blockquote {
+    margin: 0 0 2rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.3rem, 2vw, 1.6rem);
+    line-height: 1.35;
+    font-style: italic;
+  }
+  .quote figcaption strong {
+    display: block;
+  }
+  .quote figcaption span {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.6);
+  }
+  .reviews__more {
+    margin-top: 2.5rem;
+    text-align: center;
+  }
+  @media (max-width: 1000px) {
+    .reviews__grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .quote {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (max-width: 640px) {
+    .reviews__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

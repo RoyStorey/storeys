@@ -1,0 +1,113 @@
+---
+import { Image } from 'astro:assets';
+import comfort from '../assets/brands/comfort-bilt.png';
+import lopi from '../assets/brands/lopi.jpg';
+import fpx from '../assets/brands/fpx.jpg';
+import pacific from '../assets/brands/pacific-energy.jpg';
+import firechief from '../assets/brands/firechief.jpg';
+import jotul from '../assets/brands/jotul.jpg';
+import realfyre from '../assets/brands/realfyre.jpg';
+import travis from '../assets/brands/travis.jpg';
+
+const logos = [
+  { src: lopi, alt: 'Lopi' },
+  { src: fpx, alt: 'Fireplace Xtrordinair' },
+  { src: jotul, alt: 'Jøtul' },
+  { src: pacific, alt: 'Pacific Energy' },
+  { src: realfyre, alt: 'Real Fyre' },
+  { src: travis, alt: 'Travis Industries' },
+  { src: firechief, alt: 'Firechief' },
+  { src: comfort, alt: 'Comfort Bilt' },
+];
+---
+
+<section class="brands" aria-label="Brands we install">
+  <div class="container brands__inner">
+    <p class="brands__label">Authorized dealer &amp; installer for</p>
+    <div class="brands__track-wrap">
+      <ul class="brands__track">
+        {
+          [...logos, ...logos].map((l, i) => (
+            <li aria-hidden={i >= logos.length ? 'true' : undefined}>
+              <Image src={l.src} alt={i >= logos.length ? '' : l.alt} height={72} densities={[1, 2]} />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .brands {
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+  }
+  .brands__inner {
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+    padding-block: 1.75rem;
+  }
+  .brands__label {
+    flex: none;
+    margin: 0;
+    max-width: 12ch;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+  .brands__track-wrap {
+    flex: 1;
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  }
+  .brands__track {
+    display: flex;
+    align-items: center;
+    gap: 3.5rem;
+    width: max-content;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    animation: marquee 38s linear infinite;
+  }
+  .brands__track-wrap:hover .brands__track {
+    animation-play-state: paused;
+  }
+  .brands__track :global(img) {
+    height: 56px;
+    width: auto;
+    object-fit: contain;
+    filter: grayscale(1) contrast(1.1);
+    mix-blend-mode: multiply;
+    opacity: 0.7;
+    transition:
+      filter 0.3s,
+      opacity 0.3s;
+  }
+  .brands__track li:hover :global(img) {
+    filter: none;
+    opacity: 1;
+  }
+  @keyframes marquee {
+    to {
+      transform: translateX(calc(-50% - 1.75rem));
+    }
+  }
+  @media (max-width: 700px) {
+    .brands__inner {
+      flex-direction: column;
+      gap: 1rem;
+      align-items: stretch;
+    }
+    .brands__label {
+      max-width: none;
+      text-align: center;
+    }
+  }
+</style>

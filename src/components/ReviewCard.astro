@@ -1,0 +1,114 @@
+---
+import Icon from './Icon.astro';
+interface Props {
+  name: string;
+  text: string;
+  clamp?: boolean;
+  class?: string;
+  style?: string;
+}
+const { name, text, clamp = false, class: cls, style } = Astro.props;
+const initials = name
+  .replace(/[^A-Za-z ]/g, '')
+  .split(' ')
+  .filter(Boolean)
+  .slice(0, 2)
+  .map((w) => w[0])
+  .join('');
+---
+
+<figure class:list={['review', cls]} style={style}>
+  <div class="review__top">
+    <span class="stars" aria-label="5 out of 5 stars">
+      {Array.from({ length: 5 }).map(() => <Icon name="star" />)}
+    </span>
+    <span class="review__src"><Icon name="google" size={16} /> Google</span>
+  </div>
+  <blockquote class:list={{ clamp }}>
+    <p>“{text}”</p>
+  </blockquote>
+  <figcaption>
+    <span class="review__avatar" aria-hidden="true">{initials}</span>
+    <span>
+      <strong>{name}</strong>
+      <small>Verified Google review</small>
+    </span>
+  </figcaption>
+</figure>
+
+<style>
+  .review {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    margin: 0;
+    padding: 2rem;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    transition:
+      transform 0.35s var(--ease),
+      box-shadow 0.35s var(--ease);
+  }
+  .review:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow);
+  }
+  .review__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .review__src {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  blockquote {
+    margin: 0;
+    flex: 1;
+    font-size: 1.02rem;
+    color: var(--char);
+  }
+  blockquote p {
+    margin: 0;
+  }
+  .clamp p {
+    display: -webkit-box;
+    -webkit-line-clamp: 6;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  figcaption {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+  }
+  figcaption strong {
+    display: block;
+    color: var(--ink);
+    font-weight: 600;
+  }
+  figcaption small {
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
+  .review__avatar {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    flex: none;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--red), var(--maroon));
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 0.04em;
+  }
+</style>
